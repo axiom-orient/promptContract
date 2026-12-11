@@ -1,7 +1,7 @@
 {
   "format": "prompt-contract-file-manifest/1",
   "revision": "prompt-contract-0.1.0-20261211.1",
-  "payload_files": 151,
+  "payload_files": 156,
   "files": [
     {
       "path": ".gitignore",
@@ -67,6 +67,12 @@
       "path": "docs/CONTRACT.md",
       "bytes": 4706,
       "sha256": "4d678f5e8d5b805ee59a15b8e8e3cb8a3cb09d3b255814275b8c479fa7dff13f",
+      "mode": "0644"
+    },
+    {
+      "path": "docs/EVAL_RECORD.md",
+      "bytes": 2230,
+      "sha256": "7c77069b895267323246e33292d92dfc43f8ba8a7870a21487653ff705548ea4",
       "mode": "0644"
     },
     {
@@ -163,6 +169,12 @@
       "path": "examples/agent-development-design.json",
       "bytes": 4009,
       "sha256": "c639a2c250b62d047e9f1b035db147cbdecfe70b000b0614a5221b70c875a910",
+      "mode": "0644"
+    },
+    {
+      "path": "examples/eval-record.json",
+      "bytes": 160,
+      "sha256": "16ecebcba4357b8725b29287ca87e97d114279458c90758e797c24f2f5789896",
       "mode": "0644"
     },
     {
@@ -293,8 +305,14 @@
     },
     {
       "path": "schemas/draft-response.schema.json",
-      "bytes": 9065,
-      "sha256": "6a8be6f6fa66c840f3c486ec83dd2a29869fcba2204790c571fa5d047a87bb05",
+      "bytes": 9746,
+      "sha256": "70c73c4e352b1690bb24a7acaf1864a9f1d8a2acfab91182d3b04ec4d200d70e",
+      "mode": "0644"
+    },
+    {
+      "path": "schemas/eval_record.schema.json",
+      "bytes": 548,
+      "sha256": "3451f8c6e6acf861a24d7e6186a37e79365ce8b2ada7f96ef4d4d7f452909405",
       "mode": "0644"
     },
     {
@@ -341,8 +359,8 @@
     },
     {
       "path": "schemas/rendering.schema.json",
-      "bytes": 2269,
-      "sha256": "3a5c822ad00245fa6959e6f9dcdc58c199d747538d19c7c9d75970e98ad74216",
+      "bytes": 2758,
+      "sha256": "4b806900debe9a5c37c856e1c2353d6d0d27689ac178caa4916c29d268d30f00",
       "mode": "0644"
     },
     {
@@ -434,6 +452,12 @@
       "bytes": 8759,
       "sha256": "b5744e3f7b0ea0db40dc8819fed11d1671e66543f536303a13f93d1aae924ff9",
       "mode": "0755"
+    },
+    {
+      "path": "scripts/validate-eval-record.py",
+      "bytes": 1726,
+      "sha256": "12be0326a4f29dadcf8d84a6102a3795c10d7875df0964b7a8162eacf8b3f93a",
+      "mode": "0644"
     },
     {
       "path": "scripts/verify-static.sh",
@@ -544,6 +568,12 @@
       "mode": "0644"
     },
     {
+      "path": "src/eval_record.rs",
+      "bytes": 8093,
+      "sha256": "e8dfbe7e768838c01fedb26aa1925599cf23d96985afde2adf7a08efbe83f6d1",
+      "mode": "0644"
+    },
+    {
       "path": "src/experiment.rs",
       "bytes": 33205,
       "sha256": "d684fcbcd9d35ae971c5004618c1025d9dcb989273d9c8c96ad5ad012847db0d",
@@ -557,8 +587,8 @@
     },
     {
       "path": "src/lib.rs",
-      "bytes": 2343,
-      "sha256": "ac78f2ba478c85ce706e3394e352a771a2ded61386313fe8f99c18419f2f00be",
+      "bytes": 2360,
+      "sha256": "b7228c4d8d91ba21b527d241de78d1c22bd28138314f5760620def14d640a0e4",
       "mode": "0644"
     },
     {
@@ -593,8 +623,8 @@
     },
     {
       "path": "src/prompt_profile.rs",
-      "bytes": 8319,
-      "sha256": "e9c34efd41314af0a1f53b36f83e1b20a2492d7f80c3d853667cccf393036c21",
+      "bytes": 9473,
+      "sha256": "09624672d7421d9fefef63965e18beb1bf18af5da02efa731456bce037c3307a",
       "mode": "0644"
     },
     {

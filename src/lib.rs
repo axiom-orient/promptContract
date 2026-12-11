@@ -4,6 +4,7 @@ mod app;
 mod cli;
 mod contract;
 mod draft;
+mod eval_record;
 mod experiment;
 mod json;
 mod library;

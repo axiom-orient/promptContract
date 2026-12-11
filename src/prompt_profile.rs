@@ -131,6 +131,28 @@ pub struct RenderingMetadata {
     pub source_ids: Vec<String>,
     /// This is a release qualification state, not an estimated accuracy score.
     pub qualification: String,
+    /// SHA-256 of the rendered prompt bytes, when the caller supplies
+    /// it. `metadata()` cannot fill it: it runs before the prompt is
+    /// rendered, and this crate has no SHA-256 implementation.
+    /// `crate::eval_record::EvalRecord` validates the format.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub prompt_sha256: Option<String>,
+    #[serde(default = "default_mcp_protocol_version")]
+    pub mcp_protocol_version: String,
+    #[serde(default = "default_evaluation_level")]
+    pub evaluation_level: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub evaluation_date: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub n_runs: Option<u32>,
+}
+
+fn default_mcp_protocol_version() -> String {
+    crate::eval_record::MCP_PROTOCOL_VERSION.to_owned()
+}
+
+fn default_evaluation_level() -> String {
+    "not_live_evaluated".to_owned()
 }
 
 pub(crate) fn frontier_recipe() -> Value {
@@ -188,6 +210,11 @@ pub(crate) fn metadata(options: &PromptOptions, resolved_case: PromptCase) -> Re
             .map(|value| value.as_str().expect("source ID").to_owned())
             .collect(),
         qualification: "NOT_LIVE_EVALUATED".to_owned(),
+        prompt_sha256: None,
+        mcp_protocol_version: crate::eval_record::MCP_PROTOCOL_VERSION.to_owned(),
+        evaluation_level: "not_live_evaluated".to_owned(),
+        evaluation_date: None,
+        n_runs: None,
     }
 }
 
