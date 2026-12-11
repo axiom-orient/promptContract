@@ -1,7 +1,7 @@
 {
   "format": "prompt-contract-file-manifest/1",
   "revision": "prompt-contract-0.1.0-20261211.1",
-  "payload_files": 151,
+  "payload_files": 156,
   "files": [
     {
       "path": ".gitignore",
@@ -61,6 +61,12 @@
       "path": "docs/ARCHITECTURE.md",
       "bytes": 3800,
       "sha256": "4c2c359c20097bb6f16324ceeeb573b561b033e64feb662cdc715019c1a787db",
+      "mode": "0644"
+    },
+    {
+      "path": "docs/BUDGET.md",
+      "bytes": 3431,
+      "sha256": "4f26342bfb0a419395c6212a93265fc6811639bd78882e76f9d3a33076c1bbdc",
       "mode": "0644"
     },
     {
@@ -163,6 +169,12 @@
       "path": "examples/agent-development-design.json",
       "bytes": 4009,
       "sha256": "c639a2c250b62d047e9f1b035db147cbdecfe70b000b0614a5221b70c875a910",
+      "mode": "0644"
+    },
+    {
+      "path": "examples/budget-pass.json",
+      "bytes": 144,
+      "sha256": "413e3194fb262e524a406707adbb760273aa94d50e2d3a7ebc7a9af8a4f2629f",
       "mode": "0644"
     },
     {
@@ -280,6 +292,12 @@
       "mode": "0644"
     },
     {
+      "path": "schemas/budget.schema.json",
+      "bytes": 313,
+      "sha256": "dd3574dfe8adc359d6dc7779c413fd8a658dfc9ea6cd708baa70d654fe146b5c",
+      "mode": "0644"
+    },
+    {
       "path": "schemas/compilation-input.schema.json",
       "bytes": 23980,
       "sha256": "d5dbf7ed6aa5790268f88c266f2e5e18b13255a3b4f548290e2700998db3598b",
@@ -287,8 +305,8 @@
     },
     {
       "path": "schemas/contract.schema.json",
-      "bytes": 8715,
-      "sha256": "65264df19649e36efdf37c62ca963975986b7174bb56563319cb49273d464f63",
+      "bytes": 9126,
+      "sha256": "c56e537ba663eead2976211fe1025c5c7a538e67f511e4eb62b334afe63e2cf0",
       "mode": "0644"
     },
     {
@@ -436,6 +454,12 @@
       "mode": "0755"
     },
     {
+      "path": "scripts/validate-budget.py",
+      "bytes": 3765,
+      "sha256": "682c61e687d56db90a948effcd637b53a7c6bdc39c44aa49daf61f99a3b06e45",
+      "mode": "0644"
+    },
+    {
       "path": "scripts/verify-static.sh",
       "bytes": 905,
       "sha256": "49dc3253803fa23de5e2f2852689ab772d6b6de6750ce4727aa922aa21402e53",
@@ -484,6 +508,12 @@
       "mode": "0644"
     },
     {
+      "path": "src/budget.rs",
+      "bytes": 9693,
+      "sha256": "2c2901c9cd9a10078b0979841475830c94a969aab375d582d96c50f9016d7a21",
+      "mode": "0644"
+    },
+    {
       "path": "src/cli.rs",
       "bytes": 36146,
       "sha256": "345e4e69f7023b5da15aa890c2fab7a6d66ebbaf39da20de227ea52f27fdde05",
@@ -491,8 +521,8 @@
     },
     {
       "path": "src/contract.rs",
-      "bytes": 19735,
-      "sha256": "0c36f8822c33738cb5cb6faf105fddfe037b5468535d6515adcf0427409c1010",
+      "bytes": 21027,
+      "sha256": "76173118b3f23d123a19031899763bb4e6b9bce7b90f8064894bb27878c8db85",
       "mode": "0644"
     },
     {
@@ -557,8 +587,8 @@
     },
     {
       "path": "src/lib.rs",
-      "bytes": 2343,
-      "sha256": "ac78f2ba478c85ce706e3394e352a771a2ded61386313fe8f99c18419f2f00be",
+      "bytes": 2355,
+      "sha256": "a82cfeb5a94ffe895a5576b3a6bf17f334b7ff67978174860c59459542b14487",
       "mode": "0644"
     },
     {

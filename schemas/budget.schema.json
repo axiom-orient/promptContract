@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","additionalProperties":false,"properties":{"context_budget_tokens":{"minimum":1,"type":"integer"},"reserve_output_tokens":{"minimum":0,"type":"integer"}},"required":["context_budget_tokens","reserve_output_tokens"],"title":"ContextBudget","type":"object"}

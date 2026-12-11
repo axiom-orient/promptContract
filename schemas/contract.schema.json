@@ -192,6 +192,24 @@
       "maxItems": 5,
       "type": "array"
     },
+    "context_budget": {
+      "additionalProperties": false,
+      "properties": {
+        "context_budget_tokens": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "reserve_output_tokens": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "context_budget_tokens",
+        "reserve_output_tokens"
+      ],
+      "type": "object"
+    },
     "deliverables": {
       "items": {
         "minLength": 1,
