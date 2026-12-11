@@ -1,5 +1,6 @@
 mod common;
 
+use crate::handoff::{Handoff, take_optional_handoff};
 use crate::json::{
     DecodeError, JsonValue, into_object, take_required, take_string, take_string_array,
 };
@@ -384,6 +385,7 @@ pub(crate) struct ContractRequest {
     candidate_identity: Vec<String>,
     unknowns: Vec<String>,
     response_requirements: Vec<String>,
+    handoff: Option<Handoff>,
 }
 
 impl ContractRequest {
@@ -433,13 +435,14 @@ impl ContractRequest {
             candidate_identity: take_string_array(&mut fields, "candidate_identity", path)?,
             unknowns: take_string_array(&mut fields, "unknowns", path)?,
             response_requirements: take_string_array(&mut fields, "response_requirements", path)?,
+            handoff: take_optional_handoff(&mut fields)?,
         };
         finish_object(fields, path)?;
         Ok(result)
     }
 
     pub(crate) fn to_json(&self) -> JsonValue {
-        JsonValue::object([
+        let mut entries: Vec<(&str, JsonValue)> = vec![
             (
                 "acceptance_criteria",
                 JsonValue::strings(&self.acceptance_criteria),
@@ -489,7 +492,11 @@ impl ContractRequest {
             ("unknowns", JsonValue::strings(&self.unknowns)),
             ("verification", JsonValue::strings(&self.verification)),
             ("work_items", JsonValue::strings(&self.work_items)),
-        ])
+        ];
+        if let Some(handoff) = &self.handoff {
+            entries.push(("handoff", handoff.to_json()));
+        }
+        JsonValue::object(entries)
     }
 }
 

@@ -5,6 +5,7 @@ mod cli;
 mod contract;
 mod draft;
 mod experiment;
+mod handoff;
 mod json;
 mod library;
 mod mcp;
