@@ -212,6 +212,74 @@
       "minItems": 1,
       "type": "array"
     },
+    "handoff": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "needs_completion"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "validation_evidence"
+            ]
+          }
+        }
+      ],
+      "properties": {
+        "changed_files": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "maxItems": 5,
+          "minItems": 1,
+          "type": "array"
+        },
+        "next_action": {
+          "maxLength": 600,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "needs_completion",
+            "already_solved",
+            "existing_behavior_broken"
+          ],
+          "type": "string"
+        },
+        "uncertainty": {
+          "maxLength": 600,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "validation_cmd": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "validation_evidence": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        }
+      },
+      "required": [
+        "changed_files",
+        "state",
+        "uncertainty",
+        "next_action"
+      ],
+      "type": "object"
+    },
     "input_artifacts": {
       "items": {
         "additionalProperties": false,

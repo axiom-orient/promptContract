@@ -1,0 +1,1 @@
+{"changed_files":["src/queue.rs"],"next_action":"Run cargo test --locked queue::retry and report the result.","state":"needs_completion","uncertainty":"Queue retry path untested; run the retry test to resolve it.","validation_cmd":"cargo test --locked","validation_evidence":"2 passed, 0 failed"}

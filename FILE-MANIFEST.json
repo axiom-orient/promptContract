@@ -1,7 +1,7 @@
 {
   "format": "prompt-contract-file-manifest/1",
   "revision": "prompt-contract-0.1.0-20261211.1",
-  "payload_files": 151,
+  "payload_files": 156,
   "files": [
     {
       "path": ".gitignore",
@@ -67,6 +67,12 @@
       "path": "docs/CONTRACT.md",
       "bytes": 4706,
       "sha256": "4d678f5e8d5b805ee59a15b8e8e3cb8a3cb09d3b255814275b8c479fa7dff13f",
+      "mode": "0644"
+    },
+    {
+      "path": "docs/HANDOFF.md",
+      "bytes": 2185,
+      "sha256": "a45b935deca8f32715f252e8932ec5bf9187af82442ed78b6e88f3c5c0231f9b",
       "mode": "0644"
     },
     {
@@ -163,6 +169,12 @@
       "path": "examples/agent-development-design.json",
       "bytes": 4009,
       "sha256": "c639a2c250b62d047e9f1b035db147cbdecfe70b000b0614a5221b70c875a910",
+      "mode": "0644"
+    },
+    {
+      "path": "examples/handoff-queue-repair.json",
+      "bytes": 296,
+      "sha256": "f7b58f5ae615c7b0242a28efe1782f45bc47a8381c9359f3009fdf0fe7f7eef3",
       "mode": "0644"
     },
     {
@@ -287,14 +299,20 @@
     },
     {
       "path": "schemas/contract.schema.json",
-      "bytes": 8715,
-      "sha256": "65264df19649e36efdf37c62ca963975986b7174bb56563319cb49273d464f63",
+      "bytes": 10218,
+      "sha256": "6abc423ac0c768b2a7a28dda498a4af078516a942b5aaa16f6b6265edeaca6c3",
       "mode": "0644"
     },
     {
       "path": "schemas/draft-response.schema.json",
       "bytes": 9065,
       "sha256": "6a8be6f6fa66c840f3c486ec83dd2a29869fcba2204790c571fa5d047a87bb05",
+      "mode": "0644"
+    },
+    {
+      "path": "schemas/handoff.schema.json",
+      "bytes": 820,
+      "sha256": "30000879efcca565d39cba7307d453052bd22bb01b98c395beb24edd01916f93",
       "mode": "0644"
     },
     {
@@ -436,6 +454,12 @@
       "mode": "0755"
     },
     {
+      "path": "scripts/validate-handoff.py",
+      "bytes": 3177,
+      "sha256": "8feeb4be532ee0027cff7c77cbbc738e7ecbea87f9b10621ff020fc5e37a7e47",
+      "mode": "0644"
+    },
+    {
       "path": "scripts/verify-static.sh",
       "bytes": 905,
       "sha256": "49dc3253803fa23de5e2f2852689ab772d6b6de6750ce4727aa922aa21402e53",
@@ -491,8 +515,8 @@
     },
     {
       "path": "src/contract.rs",
-      "bytes": 19735,
-      "sha256": "0c36f8822c33738cb5cb6faf105fddfe037b5468535d6515adcf0427409c1010",
+      "bytes": 20055,
+      "sha256": "bdb7fd410e84321db31bcaf1d70b713ebb1827668eebe74602427b9e9fad0615",
       "mode": "0644"
     },
     {
@@ -503,8 +527,8 @@
     },
     {
       "path": "src/contract/render.rs",
-      "bytes": 7307,
-      "sha256": "0591bfab133020bcde89018bade7b8d750eeb84d4f4cad53c4f82bd28c669b67",
+      "bytes": 7630,
+      "sha256": "62bb689d5fcecb23503536c81ce544924c128a3a4ae595b971764a4badc85262",
       "mode": "0644"
     },
     {
@@ -550,6 +574,12 @@
       "mode": "0644"
     },
     {
+      "path": "src/handoff.rs",
+      "bytes": 9804,
+      "sha256": "d9a58db768a372fc7dd465248d31ecb6752c8577185645ced7bd34ab7bc86d18",
+      "mode": "0644"
+    },
+    {
       "path": "src/json.rs",
       "bytes": 21772,
       "sha256": "14d6a57fc398c7f5821c06924f8e0f432e633b724f4c359399327bf001dbc0cb",
@@ -557,8 +587,8 @@
     },
     {
       "path": "src/lib.rs",
-      "bytes": 2343,
-      "sha256": "ac78f2ba478c85ce706e3394e352a771a2ded61386313fe8f99c18419f2f00be",
+      "bytes": 2356,
+      "sha256": "aae12c182d92e727b9b1da407ddb72d42a0093fd993ba5820002dc79f3703321",
       "mode": "0644"
     },
     {

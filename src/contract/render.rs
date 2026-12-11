@@ -12,7 +12,7 @@ pub(super) fn render_contract(
     case: PromptCase,
     agent_research: bool,
 ) -> String {
-    [
+    let mut sections = vec![
         format!("# Goal\n{}", prompt_text(&request.task)),
         match options.target {
             PromptTarget::Frontier => frontier::guidance(options, case),
@@ -22,8 +22,17 @@ pub(super) fn render_contract(
         render_context(request),
         render_guidance(request, agent_research),
         render_done(request),
-    ]
-    .join("\n\n")
+    ];
+    if let Some(handoff) = &request.handoff {
+        match handoff.render() {
+            Ok(text) => sections.push(text),
+            Err(error) => sections.push(format!(
+                "## Handoff\nHandoff note omitted: {}",
+                error.message
+            )),
+        }
+    }
+    sections.join("\n\n")
 }
 
 fn render_context(request: &ContractRequest) -> String {
