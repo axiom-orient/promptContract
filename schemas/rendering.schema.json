@@ -50,6 +50,18 @@
               "const": "previous"
             }
           }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "const": "neutral"
+            }
+          }
         }
       ]
     },
@@ -87,7 +99,8 @@
       "enum": [
         "frontier_autonomy",
         "lean_outcome",
-        "explicit_workflow"
+        "explicit_workflow",
+        "neutral"
       ]
     },
     "researchedAsOf": {
@@ -108,7 +121,8 @@
       "enum": [
         "gpt-6-astra",
         "gpt-5.6-sol",
-        "gpt-4.1"
+        "gpt-4.1",
+        "none"
       ]
     }
   }

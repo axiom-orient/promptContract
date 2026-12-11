@@ -4,6 +4,7 @@ use super::*;
 use crate::prompt_profile::{PromptCase, PromptOptions, PromptTarget};
 mod default;
 mod frontier;
+mod neutral;
 mod previous;
 
 pub(super) fn render_contract(
@@ -18,6 +19,7 @@ pub(super) fn render_contract(
             PromptTarget::Frontier => frontier::guidance(options, case),
             PromptTarget::Default => default::guidance(options, case),
             PromptTarget::Previous => previous::guidance(options, case),
+            PromptTarget::Neutral => neutral::guidance(options, case),
         },
         render_context(request),
         render_guidance(request, agent_research),

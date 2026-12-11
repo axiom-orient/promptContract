@@ -13,6 +13,7 @@ pub enum PromptTarget {
     #[default]
     Default,
     Previous,
+    Neutral,
 }
 
 impl<'de> Deserialize<'de> for PromptTarget {
@@ -41,8 +42,9 @@ impl PromptTarget {
             "frontier" => Ok(Self::Frontier),
             "default" => Ok(Self::Default),
             "previous" => Ok(Self::Previous),
+            "neutral" => Ok(Self::Neutral),
             _ => Err(format!(
-                "unknown prompt type {kind:?}; use frontier, default or previous"
+                "unknown prompt type {kind:?}; use frontier, default, previous or neutral"
             )),
         }
     }
@@ -52,6 +54,7 @@ impl PromptTarget {
             Self::Frontier => "gpt-6-astra",
             Self::Default => "gpt-5.6-sol",
             Self::Previous => "gpt-4.1",
+            Self::Neutral => "none",
         }
     }
 
@@ -60,6 +63,7 @@ impl PromptTarget {
             Self::Frontier => "frontier_autonomy",
             Self::Default => "lean_outcome",
             Self::Previous => "explicit_workflow",
+            Self::Neutral => "neutral",
         }
     }
 }
@@ -154,7 +158,8 @@ pub fn catalog() -> Value {
         "types": [
             {"type": "frontier", "model": "gpt-6-astra", "strategy": "frontier_autonomy"},
             {"type": "default", "model": "gpt-5.6-sol", "strategy": "lean_outcome"},
-            {"type": "previous", "model": "gpt-4.1", "strategy": "explicit_workflow"}
+            {"type": "previous", "model": "gpt-4.1", "strategy": "explicit_workflow"},
+            {"type": "neutral", "model": "none", "strategy": "neutral"}
         ],
         "cases": serde_json::from_str::<Value>(include_str!("../prompts/cases.json")).expect("case catalog"),
         "qualification": "NOT_LIVE_EVALUATED"
@@ -166,6 +171,11 @@ pub(crate) fn recipe(target: PromptTarget) -> Value {
         PromptTarget::Frontier => frontier_recipe(),
         PromptTarget::Default => default_recipe(),
         PromptTarget::Previous => previous_recipe(),
+        // Neutral has no model-specific recipe. It reuses the
+        // default recipe because that is the lean outcome-first
+        // profile; the neutral renderer only changes the labels
+        // and refuses any model name in the output.
+        PromptTarget::Neutral => default_recipe(),
     }
 }
 
@@ -233,6 +243,20 @@ mod tests {
                 .target
                 .model(),
             "gpt-4.1"
+        );
+        assert_eq!(
+            PromptOptions::from_flags(Some("neutral"), None)
+                .unwrap()
+                .target
+                .model(),
+            "none"
+        );
+        assert_eq!(
+            PromptOptions::from_flags(Some("neutral"), None)
+                .unwrap()
+                .target
+                .strategy(),
+            "neutral"
         );
         assert!(PromptOptions::from_flags(None, Some("invented")).is_err());
     }

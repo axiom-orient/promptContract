@@ -533,8 +533,8 @@ pub(crate) fn compile_contract_with_options(
             .mental_models
             .iter()
             .any(|model| model.id.trim() == "agent-native-contract");
-    let diagnostics = validate::validate_contract_request(request);
-    let prompt = if !diagnostics.is_empty() {
+    let mut diagnostics = validate::validate_contract_request(request);
+    let mut prompt = if !diagnostics.is_empty() {
         None
     } else {
         Some(render::render_contract(
@@ -544,6 +544,20 @@ pub(crate) fn compile_contract_with_options(
             agent_research,
         ))
     };
+    if options.target == crate::prompt_profile::PromptTarget::Neutral {
+        if let Some(rendered) = prompt.clone() {
+            // A neutral render must not name a model, including a
+            // model name in the contract's own text.
+            if let Err(error) = crate::neutral::render_neutral(&rendered) {
+                diagnostics.push(Diagnostic::error(
+                    "NEUTRAL_MODEL_NAME",
+                    error.path,
+                    error.message,
+                ));
+                prompt = None;
+            }
+        }
+    }
     let mut rendering = crate::prompt_profile::metadata(options, case);
     if agent_research {
         rendering

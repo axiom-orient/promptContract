@@ -1,7 +1,7 @@
 {
   "format": "prompt-contract-file-manifest/1",
   "revision": "prompt-contract-0.1.0-20261211.1",
-  "payload_files": 151,
+  "payload_files": 157,
   "files": [
     {
       "path": ".gitignore",
@@ -79,6 +79,12 @@
       "path": "docs/MENTAL_MODELS.md",
       "bytes": 1844,
       "sha256": "2c4d72d244a9ea2fa764a63a16c40d3c66997a5a728816b92219df4e35018dd1",
+      "mode": "0644"
+    },
+    {
+      "path": "docs/NEUTRAL.md",
+      "bytes": 2059,
+      "sha256": "42f4099e61f842002c18402630864d004618115080e8c6509f67175ff1bb5e08",
       "mode": "0644"
     },
     {
@@ -163,6 +169,12 @@
       "path": "examples/agent-development-design.json",
       "bytes": 4009,
       "sha256": "c639a2c250b62d047e9f1b035db147cbdecfe70b000b0614a5221b70c875a910",
+      "mode": "0644"
+    },
+    {
+      "path": "examples/neutral-target.json",
+      "bytes": 98,
+      "sha256": "3728e64988876c893b404e5348da41f4d706e4e55b0e13be26aa9e20b4e50987",
       "mode": "0644"
     },
     {
@@ -281,8 +293,8 @@
     },
     {
       "path": "schemas/compilation-input.schema.json",
-      "bytes": 23980,
-      "sha256": "d5dbf7ed6aa5790268f88c266f2e5e18b13255a3b4f548290e2700998db3598b",
+      "bytes": 24329,
+      "sha256": "37f06a85c407c310b4f05647acbb75b8ecf95db7c099c9c70d67869874a3287b",
       "mode": "0644"
     },
     {
@@ -323,8 +335,8 @@
     },
     {
       "path": "schemas/prompt-options.schema.json",
-      "bytes": 1620,
-      "sha256": "68ae350421a070e39718c7b3cd2c2ad1709eca946903ddab4bc7afdadf625e4d",
+      "bytes": 1873,
+      "sha256": "53b4590ab480c0fb6f651be2db1d63e016ee6e295560f0e5a54f8595fc52b003",
       "mode": "0644"
     },
     {
@@ -341,8 +353,8 @@
     },
     {
       "path": "schemas/rendering.schema.json",
-      "bytes": 2269,
-      "sha256": "3a5c822ad00245fa6959e6f9dcdc58c199d747538d19c7c9d75970e98ad74216",
+      "bytes": 2557,
+      "sha256": "bb7951f721f172c315f039e6d95d875acfbef2bbfae28affc8247fff57354658",
       "mode": "0644"
     },
     {
@@ -355,6 +367,12 @@
       "path": "schemas/stage-program.schema.json",
       "bytes": 2236,
       "sha256": "81b3b8bf0240b97f3682565b6dafb5c9573b07a33288edf1fe4bfa3629dac228",
+      "mode": "0644"
+    },
+    {
+      "path": "schemas/target.schema.json",
+      "bytes": 142,
+      "sha256": "d2518c0f0254b8000a6e181ba473738a8b1957b60b83ea469cca820d31193c79",
       "mode": "0644"
     },
     {
@@ -436,6 +454,12 @@
       "mode": "0755"
     },
     {
+      "path": "scripts/validate-neutral.py",
+      "bytes": 1459,
+      "sha256": "ccbc7a285efca4ecbaed508a1d3848a442e234c958f6695aa8b2a4f29a51c177",
+      "mode": "0644"
+    },
+    {
       "path": "scripts/verify-static.sh",
       "bytes": 905,
       "sha256": "49dc3253803fa23de5e2f2852689ab772d6b6de6750ce4727aa922aa21402e53",
@@ -485,14 +509,14 @@
     },
     {
       "path": "src/cli.rs",
-      "bytes": 36146,
-      "sha256": "345e4e69f7023b5da15aa890c2fab7a6d66ebbaf39da20de227ea52f27fdde05",
+      "bytes": 36190,
+      "sha256": "c518fc6d673b4803ebc39acfbafa25d6d08521d48e7a842ff2d2eb7679142770",
       "mode": "0644"
     },
     {
       "path": "src/contract.rs",
-      "bytes": 19735,
-      "sha256": "0c36f8822c33738cb5cb6faf105fddfe037b5468535d6515adcf0427409c1010",
+      "bytes": 20303,
+      "sha256": "e2c46161c35570005c597bdd506f4aab465f4a2c74323b2abac33caedbc21070",
       "mode": "0644"
     },
     {
@@ -503,8 +527,8 @@
     },
     {
       "path": "src/contract/render.rs",
-      "bytes": 7307,
-      "sha256": "0591bfab133020bcde89018bade7b8d750eeb84d4f4cad53c4f82bd28c669b67",
+      "bytes": 7391,
+      "sha256": "33a2289a6f4b046665536938441a1becd820b2e8eadb5c333446aad7f84f08e7",
       "mode": "0644"
     },
     {
@@ -517,6 +541,12 @@
       "path": "src/contract/render/frontier.rs",
       "bytes": 706,
       "sha256": "9b9951f39bb82f9febeeb992886c8e87bedfa9744e4f70e69eca0b2059abded3",
+      "mode": "0644"
+    },
+    {
+      "path": "src/contract/render/neutral.rs",
+      "bytes": 987,
+      "sha256": "85d7a39b36e451aed9fa41f2f6bd303178c4670b4f99d87a9b3a0c01299616d0",
       "mode": "0644"
     },
     {
@@ -557,8 +587,8 @@
     },
     {
       "path": "src/lib.rs",
-      "bytes": 2343,
-      "sha256": "ac78f2ba478c85ce706e3394e352a771a2ded61386313fe8f99c18419f2f00be",
+      "bytes": 2356,
+      "sha256": "a56b9d341a8ac6d434f92b66ef15a0f085f3909105525a520b5ca85690895823",
       "mode": "0644"
     },
     {
@@ -586,6 +616,12 @@
       "mode": "0644"
     },
     {
+      "path": "src/neutral.rs",
+      "bytes": 3817,
+      "sha256": "beed5bf7e125276615e921bdb4f4512f98bffa87422b9b31c71d8d5b6ba85445",
+      "mode": "0644"
+    },
+    {
       "path": "src/outcome.rs",
       "bytes": 4476,
       "sha256": "e3471e55af88a75f62b478ce676954518a86dda73e8ab368e5e251f7602edbe0",
@@ -593,8 +629,8 @@
     },
     {
       "path": "src/prompt_profile.rs",
-      "bytes": 8319,
-      "sha256": "e9c34efd41314af0a1f53b36f83e1b20a2492d7f80c3d853667cccf393036c21",
+      "bytes": 9212,
+      "sha256": "925449e0ba58647bf7f5fc1a6fae730e2e22aebc284f8cc2d67c76707b4c285d",
       "mode": "0644"
     },
     {
