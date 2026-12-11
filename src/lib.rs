@@ -1,6 +1,7 @@
 #![forbid(unsafe_code)]
 
 mod app;
+mod budget;
 mod cli;
 mod contract;
 mod draft;

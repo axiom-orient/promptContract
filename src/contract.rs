@@ -1,5 +1,6 @@
 mod common;
 
+use crate::budget::{ContextBudget, take_optional_budget};
 use crate::json::{
     DecodeError, JsonValue, into_object, take_required, take_string, take_string_array,
 };
@@ -384,6 +385,7 @@ pub(crate) struct ContractRequest {
     candidate_identity: Vec<String>,
     unknowns: Vec<String>,
     response_requirements: Vec<String>,
+    context_budget: Option<ContextBudget>,
 }
 
 impl ContractRequest {
@@ -433,13 +435,14 @@ impl ContractRequest {
             candidate_identity: take_string_array(&mut fields, "candidate_identity", path)?,
             unknowns: take_string_array(&mut fields, "unknowns", path)?,
             response_requirements: take_string_array(&mut fields, "response_requirements", path)?,
+            context_budget: take_optional_budget(&mut fields)?,
         };
         finish_object(fields, path)?;
         Ok(result)
     }
 
     pub(crate) fn to_json(&self) -> JsonValue {
-        JsonValue::object([
+        let mut entries: Vec<(&str, JsonValue)> = vec![
             (
                 "acceptance_criteria",
                 JsonValue::strings(&self.acceptance_criteria),
@@ -489,12 +492,29 @@ impl ContractRequest {
             ("unknowns", JsonValue::strings(&self.unknowns)),
             ("verification", JsonValue::strings(&self.verification)),
             ("work_items", JsonValue::strings(&self.work_items)),
-        ])
+        ];
+        if let Some(budget) = &self.context_budget {
+            entries.push(("context_budget", budget.to_json()));
+        }
+        JsonValue::object(entries)
     }
 }
 
 pub(crate) fn compile_contract(request: &ContractRequest) -> CompilationOutcome {
     compile_contract_with_options(request, &crate::prompt_profile::PromptOptions::default())
+}
+
+/// The tail that must never be dropped to fit a budget: the last
+/// verification item plus the last governed decision.
+fn tail_text(request: &ContractRequest) -> String {
+    let mut parts = Vec::new();
+    if let Some(verification) = request.verification.last() {
+        parts.push(verification.clone());
+    }
+    if let Some(model) = request.mental_models.last() {
+        parts.push(model.decision.clone());
+    }
+    parts.join("\n")
 }
 
 fn resolved_case(
@@ -533,17 +553,30 @@ pub(crate) fn compile_contract_with_options(
             .mental_models
             .iter()
             .any(|model| model.id.trim() == "agent-native-contract");
-    let diagnostics = validate::validate_contract_request(request);
-    let prompt = if !diagnostics.is_empty() {
-        None
-    } else {
+    let mut diagnostics = validate::validate_contract_request(request);
+    let mut prompt = if diagnostics.is_empty() {
         Some(render::render_contract(
             request,
             options,
             case,
             agent_research,
         ))
+    } else {
+        None
     };
+    if let Some(budget) = request.context_budget {
+        if let Some(rendered) = prompt.clone() {
+            let tail = tail_text(request);
+            if let Err(error) = crate::budget::render_checked(budget, &rendered, &tail) {
+                diagnostics.push(Diagnostic::error(
+                    crate::budget::BUDGET_EXCEEDED,
+                    error.path,
+                    error.message,
+                ));
+                prompt = None;
+            }
+        }
+    }
     let mut rendering = crate::prompt_profile::metadata(options, case);
     if agent_research {
         rendering
