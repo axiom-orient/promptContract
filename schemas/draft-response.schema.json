@@ -311,6 +311,30 @@
                 "gpt-5.6-sol",
                 "gpt-4.1"
               ]
+            },
+            "promptSha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "mcpProtocolVersion": {
+              "type": "string",
+              "const": "2026-07-28"
+            },
+            "evaluationLevel": {
+              "type": "string",
+              "enum": [
+                "not_live_evaluated",
+                "synthetic",
+                "live"
+              ]
+            },
+            "evaluationDate": {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+            },
+            "nRuns": {
+              "type": "integer",
+              "minimum": 0
             }
           }
         }
