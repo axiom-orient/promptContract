@@ -56,6 +56,9 @@ pub struct Provenance {
     pub source: String,
     pub trusted: bool,
     pub nonce: Option<String>,
+    /// Recorded human approval for the untrusted evidence.
+    /// Defaults to false. Only a human, never the model, sets it.
+    pub human_approved: bool,
 }
 
 fn check_nonce(nonce: &str, path: &str) -> Result<(), DecodeError> {
@@ -111,11 +114,23 @@ impl Provenance {
                 "required when trusted is false",
             ));
         }
+        let human_approved = match fields.remove("human_approved") {
+            None => false,
+            Some(JsonValue::Null) => false,
+            Some(JsonValue::Bool(value)) => value,
+            Some(_) => {
+                return Err(DecodeError::new(
+                    format!("{path}.human_approved"),
+                    "expected boolean",
+                ));
+            }
+        };
         reject_unknown(fields, path)?;
         Ok(Self {
             source,
             trusted,
             nonce,
+            human_approved,
         })
     }
 
@@ -123,6 +138,7 @@ impl Provenance {
         let mut entries: Vec<(&str, JsonValue)> = vec![
             ("source", JsonValue::from(self.source.clone())),
             ("trusted", JsonValue::from(self.trusted)),
+            ("human_approved", JsonValue::from(self.human_approved)),
         ];
         if let Some(nonce) = &self.nonce {
             entries.push(("nonce", JsonValue::from(nonce.clone())));
@@ -201,7 +217,24 @@ mod tests {
         )
         .unwrap();
         let provenance = Provenance::from_json(value).expect("valid");
+        assert!(!provenance.human_approved);
         let again = Provenance::from_json(provenance.to_json()).expect("round trip");
         assert_eq!(provenance, again);
+    }
+
+    #[test]
+    fn human_approved_is_recorded_and_defaults_to_false() {
+        let approved = parse(
+            r#"{"source":"tool-output","trusted":false,"nonce":"n7x2","human_approved":true}"#,
+        )
+        .unwrap();
+        let provenance = Provenance::from_json(approved).expect("valid");
+        assert!(provenance.human_approved);
+        assert!(check_gate("external_side_effect", true, provenance.human_approved).is_ok());
+        let missing = parse(
+            r#"{"source":"tool-output","trusted":false,"nonce":"n7x2"}"#,
+        )
+        .unwrap();
+        assert!(!Provenance::from_json(missing).expect("valid").human_approved);
     }
 }

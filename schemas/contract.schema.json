@@ -275,6 +275,10 @@
         }
       ],
       "properties": {
+        "human_approved": {
+          "default": false,
+          "type": "boolean"
+        },
         "nonce": {
           "maxLength": 32,
           "minLength": 1,

@@ -545,11 +545,10 @@ pub(crate) fn compile_contract_with_options(
             .iter()
             .any(|model| model.id.trim() == "agent-native-contract");
     let mut diagnostics = validate::validate_contract_request(request);
-    // Rule-of-Two gate. There is no granted-approval field on the
-    // contract, so human approval is always false here: a contract
-    // that rests on untrusted evidence and authorizes external or
-    // destructive effects cannot compile. required_approvals lists
-    // gates that must exist; it is not approval.
+    // Rule-of-Two gate. Human approval is recorded on the provenance
+    // field itself (human_approved, default false). Only a human
+    // sets it; required_approvals lists gates that must exist,
+    // it is not approval.
     let has_untrusted = request
         .provenance
         .as_ref()
@@ -558,7 +557,10 @@ pub(crate) fn compile_contract_with_options(
         let gate = crate::provenance::check_gate(
             request.authority.maximum_level.as_str(),
             true,
-            false,
+            request
+                .provenance
+                .as_ref()
+                .is_some_and(|provenance| provenance.human_approved),
         );
         if let Err(error) = gate {
             diagnostics.push(Diagnostic::error(

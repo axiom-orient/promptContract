@@ -55,14 +55,13 @@ This branch wires the fence and the gate into the compiler:
 4. `compile_contract_with_options` runs the gate before
    rendering: authority from `request.authority.maximum_level`,
    untrusted evidence from the `provenance` field, and human
-   approval always false — the contract has no granted-approval
-   field, and `required_approvals` is a list of gates that must
-   exist, not approval. An external or destructive contract
-   resting on untrusted evidence therefore fails with a
-   `RULE_OF_TWO` diagnostic and produces no prompt. To allow
-   such a contract, a future change must add a recorded
-   human-approval field; do not read `required_approvals` as
-   approval.
+   approval from `provenance.human_approved` (optional, default
+   false). Only a human sets it; `required_approvals` is a list
+   of gates that must exist, not approval. An external or
+   destructive contract resting on untrusted evidence without
+   approval fails with a `RULE_OF_TWO` diagnostic and produces
+   no prompt. With `human_approved: true` it compiles.
+   `examples/provenance-approved.json` is the approved fixture.
 5. `schemas/contract.schema.json` gains the optional
    `provenance` property, inlined from
    `schemas/provenance.schema.json`.

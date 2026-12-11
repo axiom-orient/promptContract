@@ -29,7 +29,13 @@ def main():
     nonce = provenance.get("nonce") or ""
     if nonce and (len(nonce) > 32 or any(c.isspace() for c in nonce)):
         findings.append("nonce must be 1-32 characters, no whitespace")
-    if doc.get("authority") in NEEDS_TWO and doc.get("has_untrusted_evidence") and not doc.get("human_approved"):
+    if findings:
+        print("verdict: NEEDS_FIX")
+        for finding in findings:
+            print(f"- {finding}")
+        return 1
+    approved = bool(provenance.get("human_approved") or doc.get("human_approved"))
+    if doc.get("authority") in NEEDS_TWO and doc.get("has_untrusted_evidence") and not approved:
         print("verdict: PASS (gate correctly refused)")
         print(f"- {RULE_OF_TWO}: authority is external or destructive, evidence is untrusted, no human approval")
         if nonce:
@@ -38,11 +44,6 @@ def main():
             print(text)
             print(f"<<<END UNTRUSTED {nonce}>>>")
         return 0
-    if findings:
-        print("verdict: NEEDS_FIX")
-        for finding in findings:
-            print(f"- {finding}")
-        return 1
     print("verdict: PASS (gate allows this case)")
     return 0
 

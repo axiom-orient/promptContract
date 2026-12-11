@@ -1,7 +1,7 @@
 {
   "format": "prompt-contract-file-manifest/1",
   "revision": "prompt-contract-0.1.0-20261211.1",
-  "payload_files": 156,
+  "payload_files": 157,
   "files": [
     {
       "path": ".gitignore",
@@ -113,8 +113,8 @@
     },
     {
       "path": "docs/PROVENANCE.md",
-      "bytes": 2705,
-      "sha256": "1c2350c2636cbf0b75dc5d01432c5fc30d6ff1dbe8e791bfb7eabd9eed195e9c",
+      "bytes": 2698,
+      "sha256": "7e8dd66e7f5b0e136385e1d4c804eb1e78ccc95dddb3353b6cac8fdd8eaecc69",
       "mode": "0644"
     },
     {
@@ -169,6 +169,12 @@
       "path": "examples/agent-development-design.json",
       "bytes": 4009,
       "sha256": "c639a2c250b62d047e9f1b035db147cbdecfe70b000b0614a5221b70c875a910",
+      "mode": "0644"
+    },
+    {
+      "path": "examples/provenance-approved.json",
+      "bytes": 230,
+      "sha256": "4b34adb5158929e9e1140896aee6aefca3b599d07eb6d1143b5119eebbc42fc7",
       "mode": "0644"
     },
     {
@@ -299,8 +305,8 @@
     },
     {
       "path": "schemas/contract.schema.json",
-      "bytes": 9495,
-      "sha256": "041f3cfb9e758b34ca8fd8a83be44a406d55043f168eb39680d82e2bce8b7296",
+      "bytes": 9590,
+      "sha256": "3b95a20771e3d5eca4a5866001cdb1efaec2bd7e54ded1093363acb6b7729e11",
       "mode": "0644"
     },
     {
@@ -341,8 +347,8 @@
     },
     {
       "path": "schemas/provenance.schema.json",
-      "bytes": 419,
-      "sha256": "234d4f1c470d0c14eff646068bed8688caeed2e1f0ca87d1d69f201d3f3c21dd",
+      "bytes": 471,
+      "sha256": "2f5112b72e0044e12ad085726c9c411df84e6453407da54f4c34336904cab886",
       "mode": "0644"
     },
     {
@@ -455,8 +461,8 @@
     },
     {
       "path": "scripts/validate-provenance.py",
-      "bytes": 1849,
-      "sha256": "ed173a46f5b65e420769e45a9aacbad1420d979ed2915a0ed4818a82d4f28aba",
+      "bytes": 1915,
+      "sha256": "6adf651db4d7e671fa4158c9cf9fbc8c1262a6cb390bae6e9c76a709e650b631",
       "mode": "0644"
     },
     {
@@ -515,8 +521,8 @@
     },
     {
       "path": "src/contract.rs",
-      "bytes": 21063,
-      "sha256": "627d7911051fe9f89cbf91be3360398c9cd5773cbd248b81c32c2b9e34243ac3",
+      "bytes": 21095,
+      "sha256": "ca5505e1d86dee66b5652746544981b040a59c97d36b763f18c8057988f45589",
       "mode": "0644"
     },
     {
@@ -623,8 +629,8 @@
     },
     {
       "path": "src/provenance.rs",
-      "bytes": 6970,
-      "sha256": "3cf3bfb088f3a50d251afb86eb0ff4ba402058c4496c27393161b611ebde0f04",
+      "bytes": 8329,
+      "sha256": "f4d5856c23bc7c862cca69ea184f002448016120b799403fe5aaae03bddaa73e",
       "mode": "0644"
     },
     {
