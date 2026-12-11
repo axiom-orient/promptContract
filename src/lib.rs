@@ -9,6 +9,7 @@ mod json;
 mod library;
 mod mcp;
 mod mental_models;
+mod neutral;
 mod outcome;
 pub mod prompt_profile;
 mod provider;

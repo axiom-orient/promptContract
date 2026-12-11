@@ -40,6 +40,18 @@
               "const": "previous"
             }
           }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "const": "neutral"
+            }
+          }
         }
       ]
     },
