@@ -1,7 +1,7 @@
 {
   "format": "prompt-contract-file-manifest/1",
   "revision": "prompt-contract-0.1.0-20261211.1",
-  "payload_files": 151,
+  "payload_files": 156,
   "files": [
     {
       "path": ".gitignore",
@@ -112,6 +112,12 @@
       "mode": "0644"
     },
     {
+      "path": "docs/PROVENANCE.md",
+      "bytes": 2705,
+      "sha256": "1c2350c2636cbf0b75dc5d01432c5fc30d6ff1dbe8e791bfb7eabd9eed195e9c",
+      "mode": "0644"
+    },
+    {
       "path": "docs/PROVIDER.md",
       "bytes": 9682,
       "sha256": "de2006973d2999e3290565e4b547668403350b681b64d16ea68239a555531f65",
@@ -163,6 +169,12 @@
       "path": "examples/agent-development-design.json",
       "bytes": 4009,
       "sha256": "c639a2c250b62d047e9f1b035db147cbdecfe70b000b0614a5221b70c875a910",
+      "mode": "0644"
+    },
+    {
+      "path": "examples/provenance-gate.json",
+      "bytes": 209,
+      "sha256": "7a80e977526ff2d5dec0104928e6f37324ede5848cb9a8ad0d772fe9908532c5",
       "mode": "0644"
     },
     {
@@ -287,8 +299,8 @@
     },
     {
       "path": "schemas/contract.schema.json",
-      "bytes": 8715,
-      "sha256": "65264df19649e36efdf37c62ca963975986b7174bb56563319cb49273d464f63",
+      "bytes": 9495,
+      "sha256": "041f3cfb9e758b34ca8fd8a83be44a406d55043f168eb39680d82e2bce8b7296",
       "mode": "0644"
     },
     {
@@ -325,6 +337,12 @@
       "path": "schemas/prompt-options.schema.json",
       "bytes": 1620,
       "sha256": "68ae350421a070e39718c7b3cd2c2ad1709eca946903ddab4bc7afdadf625e4d",
+      "mode": "0644"
+    },
+    {
+      "path": "schemas/provenance.schema.json",
+      "bytes": 419,
+      "sha256": "234d4f1c470d0c14eff646068bed8688caeed2e1f0ca87d1d69f201d3f3c21dd",
       "mode": "0644"
     },
     {
@@ -436,6 +454,12 @@
       "mode": "0755"
     },
     {
+      "path": "scripts/validate-provenance.py",
+      "bytes": 1849,
+      "sha256": "ed173a46f5b65e420769e45a9aacbad1420d979ed2915a0ed4818a82d4f28aba",
+      "mode": "0644"
+    },
+    {
       "path": "scripts/verify-static.sh",
       "bytes": 905,
       "sha256": "49dc3253803fa23de5e2f2852689ab772d6b6de6750ce4727aa922aa21402e53",
@@ -491,8 +515,8 @@
     },
     {
       "path": "src/contract.rs",
-      "bytes": 19735,
-      "sha256": "0c36f8822c33738cb5cb6faf105fddfe037b5468535d6515adcf0427409c1010",
+      "bytes": 21063,
+      "sha256": "627d7911051fe9f89cbf91be3360398c9cd5773cbd248b81c32c2b9e34243ac3",
       "mode": "0644"
     },
     {
@@ -503,8 +527,8 @@
     },
     {
       "path": "src/contract/render.rs",
-      "bytes": 7307,
-      "sha256": "0591bfab133020bcde89018bade7b8d750eeb84d4f4cad53c4f82bd28c669b67",
+      "bytes": 8260,
+      "sha256": "453b85626d435b5fe3cab1be926a1eba2dbe170155ea622b0114b2fc13365752",
       "mode": "0644"
     },
     {
@@ -557,8 +581,8 @@
     },
     {
       "path": "src/lib.rs",
-      "bytes": 2343,
-      "sha256": "ac78f2ba478c85ce706e3394e352a771a2ded61386313fe8f99c18419f2f00be",
+      "bytes": 2359,
+      "sha256": "33706dcd360d8f83cedacddf7c20bebe191308a3c4c3bc322da557b614534611",
       "mode": "0644"
     },
     {
@@ -595,6 +619,12 @@
       "path": "src/prompt_profile.rs",
       "bytes": 8319,
       "sha256": "e9c34efd41314af0a1f53b36f83e1b20a2492d7f80c3d853667cccf393036c21",
+      "mode": "0644"
+    },
+    {
+      "path": "src/provenance.rs",
+      "bytes": 6970,
+      "sha256": "3cf3bfb088f3a50d251afb86eb0ff4ba402058c4496c27393161b611ebde0f04",
       "mode": "0644"
     },
     {
