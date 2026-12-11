@@ -295,8 +295,14 @@ def scan_rust_delimiters(path: Path) -> None:
 def verify_package_identity() -> tuple[str, bool]:
     cargo = tomllib.loads((ROOT / "Cargo.toml").read_text(encoding="utf-8"))
     package = cargo["package"]
-    if package.get("name") != "prompt-contract" or package.get("version") != "7.0.0":
-        fail("Cargo package identity must be prompt-contract 7.0.0")
+    version = package.get("version")
+    if package.get("name") != "prompt-contract":
+        fail("Cargo package name must be prompt-contract")
+    if not isinstance(version, str) or not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version):
+        fail("Cargo package version must use major.minor.patch")
+    readme_title = (ROOT / "README.md").read_text(encoding="utf-8").partition("\n")[0]
+    if readme_title != f"# promptContract {version}":
+        fail("README title must match the Cargo package version")
     if package.get("rust-version") != "1.97.1":
         fail("Rust toolchain contract drifted")
     dependency = cargo.get("dependencies", {}).get("vergerail")
@@ -313,15 +319,18 @@ def verify_package_identity() -> tuple[str, bool]:
     }:
         fail("binary surface drifted")
     revision = (ROOT / "REVISION").read_text(encoding="utf-8").strip()
-    if revision != "prompt-contract-7.0.0-20261211.2":
-        fail("REVISION does not identify the 7.0.0 clean-break source")
+    if not re.fullmatch(rf"prompt-contract-{re.escape(version)}-[0-9]{{8}}\.[0-9]+", revision):
+        fail("REVISION must use the Cargo package version and a dated revision")
     vendor = tomllib.loads((ROOT / "vendor/vergerail/Cargo.toml").read_text(encoding="utf-8"))
     if vendor["package"].get("name") != "vergerail" or vendor["package"].get("version") != "0.3.0":
         fail("vendored Vergerail identity drifted")
     if vendor["package"].get("autobins") is not False:
         fail("vendored provider must not expose unrelated binaries")
-    lock = (ROOT / "Cargo.lock").read_text(encoding="utf-8")
-    if 'name = "prompt-contract"\nversion = "7.0.0"' not in lock or '"vergerail"' not in lock:
+    lock = tomllib.loads((ROOT / "Cargo.lock").read_text(encoding="utf-8"))
+    root_packages = [entry for entry in lock["package"] if entry["name"] == "prompt-contract"]
+    if len(root_packages) != 1 or root_packages[0]["version"] != version:
+        fail("Cargo.lock must identify the current Cargo package version")
+    if "vergerail" not in root_packages[0].get("dependencies", []):
         fail("Cargo.lock does not pin the root/provider dependency graph")
     return revision, verify_delivery_metadata(revision)
 

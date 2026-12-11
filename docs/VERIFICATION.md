@@ -1,6 +1,6 @@
-> Current source: 7.0.0 / 2026-09-05. New verification evidence and environment
-> limits are in [REVIEW_20260905.md](REVIEW_20260905.md). Old recorded provider
-> runs do not qualify the new target profiles.
+> The current source revision is `prompt-contract-0.1.0-20261211.1`.
+> [REVIEW_20260905.md](REVIEW_20260905.md) records the September 5 review.
+> Provider run receipts qualify the revision they tested.
 
 # Verification
 
@@ -168,11 +168,10 @@ Maintained tests cover:
 ## Packaging gate
 
 ```bash
-python3 scripts/package.py --sync-root-metadata \
-  dist/promptContract-7.0.0.zip
+python3 scripts/package.py --sync-root-metadata
 ```
 
-The package script builds the archive twice and requires identical SHA-256. It validates CRC, duplicate and unsafe paths, inventory, file size, SHA-256, executable modes, `SHA256SUMS.txt`, and portable verification from a clean extraction.
+The package script names the default ZIP from the Cargo package version. It builds the archive twice and requires identical SHA-256. It validates CRC, duplicate and unsafe paths, inventory, file size, SHA-256, executable modes, `SHA256SUMS.txt`, and portable verification from a clean extraction.
 `--sync-root-metadata` also updates the root delivery inventory after a source
 change; omit it when only rebuilding the archive from an already synchronized
 tree.

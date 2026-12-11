@@ -1,4 +1,4 @@
-# Prompt Targets — v7 clean-break contract
+# Prompt Targets
 
 ## Public type contract
 

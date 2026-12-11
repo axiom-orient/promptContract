@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import tomllib
 from pathlib import Path
 from typing import Any
 
@@ -15,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BINARY = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "target/release/prompt-contract"
 FIXTURE = ROOT / "scripts/provider_fixture.py"
 PROTOCOL = "2025-11-25"
+EXPECTED_VERSION = tomllib.loads((ROOT / "Cargo.toml").read_text(encoding="utf-8"))["package"]["version"]
 
 
 def request(identifier: int | str, method: str, params: dict[str, Any]) -> dict[str, Any]:
@@ -71,6 +73,7 @@ def main() -> int:
     by_id = {response.get("id"): response for response in responses}
     initialization = result(by_id["initialize"])
     require(initialization.get("protocolVersion") == PROTOCOL, "MCP initialization negotiation drifted")
+    require(initialization.get("serverInfo", {}).get("version") == EXPECTED_VERSION, "MCP package version drifted")
     require(initialization.get("capabilities", {}).get("tools") is not None, "MCP tools capability missing")
     tools = result(by_id["tools"]).get("tools")
     require(isinstance(tools, list) and [tool.get("name") for tool in tools] == [

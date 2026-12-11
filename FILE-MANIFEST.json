@@ -1,6 +1,6 @@
 {
   "format": "prompt-contract-file-manifest/1",
-  "revision": "prompt-contract-7.0.0-20261211.2",
+  "revision": "prompt-contract-0.1.0-20261211.1",
   "payload_files": 151,
   "files": [
     {
@@ -18,13 +18,13 @@
     {
       "path": "Cargo.lock",
       "bytes": 19054,
-      "sha256": "2a69891625b07493096d5f87c3c0226b9f2a6ab120b7f4e4a0a68ac0da9d7b90",
+      "sha256": "ba95481db1cf127c6c0472fe5cf8936f701630fb320bed886ba073b7177aaf8e",
       "mode": "0644"
     },
     {
       "path": "Cargo.toml",
       "bytes": 1335,
-      "sha256": "6bf6b4d723b89e42330b0746905a7430b9876e3b44ab509d041320e723416b9a",
+      "sha256": "0634712c4a286ff2dc98235f727f505daa160b5d11a74a1ee6c01e7b0401d69e",
       "mode": "0644"
     },
     {
@@ -41,14 +41,14 @@
     },
     {
       "path": "README.md",
-      "bytes": 5970,
-      "sha256": "0a00b1f7e900266fe6f2f1dc0a13b8d5f8861e23fc5b392b57522be5606e6e69",
+      "bytes": 5995,
+      "sha256": "de5b6dad74535626a349b1fd69110fd56cd5c27b295a6a4339d92a6c570a292e",
       "mode": "0644"
     },
     {
       "path": "REVISION",
       "bytes": 33,
-      "sha256": "9d20f2b2ddc0db30eb82d6bd6f5b4007d375f4845870664abe96e279dca50d8d",
+      "sha256": "fea52da7ce7c980685428549109bb6cacdeefd5056ae85ec1e3003d7244c8ec1",
       "mode": "0644"
     },
     {
@@ -107,8 +107,8 @@
     },
     {
       "path": "docs/PROMPT_TARGETS.md",
-      "bytes": 3220,
-      "sha256": "13810327b90e2f787f09ca3798d0ea455827917a237fd0ef39f8b51adb5c3143",
+      "bytes": 3192,
+      "sha256": "49a19705240cdb6a8f9ecc84f8b9581823bce09789220ac41060cb4890cc4169",
       "mode": "0644"
     },
     {
@@ -143,8 +143,8 @@
     },
     {
       "path": "docs/VERIFICATION.md",
-      "bytes": 8893,
-      "sha256": "c81b27e516ea889accd18b0f567f10dafc43fa3cd318555c4d93cc1e42e589b7",
+      "bytes": 8911,
+      "sha256": "915262ab17ab50816709591202aeec74ff108741146dcfbf1b7793fedb0fdd68",
       "mode": "0644"
     },
     {
@@ -371,14 +371,14 @@
     },
     {
       "path": "scripts/mcp_smoke.py",
-      "bytes": 13057,
-      "sha256": "1df2cb04d61cb59ab407cf77a42929a28ca62b7b97bebacdea095ddc4e8c4c76",
+      "bytes": 13294,
+      "sha256": "17a10c29df81283d5958987cd74b54d718b5020ed22269c073e6ceb33446693f",
       "mode": "0755"
     },
     {
       "path": "scripts/package.py",
-      "bytes": 9507,
-      "sha256": "d9326fba64ead69b37753ee1ead5564510511998c8f7f6aa20e641cd76dcbb80",
+      "bytes": 9650,
+      "sha256": "9934558448e460bc6bc13291860c1b2c189929f233ee0915aedb6823b94ea3b9",
       "mode": "0755"
     },
     {
@@ -413,8 +413,8 @@
     },
     {
       "path": "scripts/static_verify.py",
-      "bytes": 34022,
-      "sha256": "6580f56774db3fb8f581a96fdeeb2ed883dbe90b3684d1172d43e4679efaa966",
+      "bytes": 34659,
+      "sha256": "27629942cfaf78aad1a4994689511825de6e33dd8651bf3b6141b121f78902c3",
       "mode": "0755"
     },
     {

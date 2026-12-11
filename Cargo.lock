@@ -275,7 +275,7 @@ dependencies = [
 
 [[package]]
 name = "prompt-contract"
-version = "7.0.0"
+version = "0.1.0"
 dependencies = [
  "fs2",
  "rustix",

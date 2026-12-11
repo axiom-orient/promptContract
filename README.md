@@ -1,4 +1,4 @@
-# promptContract 7.0.0
+# promptContract 0.1.0
 
 `promptContract` turns a natural-language development request into one validated, model-neutral work contract, then deterministically renders that contract for exactly one of three consumer targets.
 
@@ -116,10 +116,10 @@ No skipped check counts as success. See [verification contract](docs/VERIFICATIO
 ## Packaging
 
 ```bash
-python3 scripts/package.py --sync-root-metadata dist/promptContract-7.0.0.zip
+python3 scripts/package.py --sync-root-metadata
 ```
 
-The packager creates a safe allowlisted archive, re-extracts it, re-runs portable verification, compares path/content SHA-256/mode, and synchronizes root manifest/checksum metadata.
+The default output is `dist/promptContract-0.1.0.zip`. The packager creates a safe allowlisted archive, re-extracts it, re-runs portable verification, compares path/content SHA-256/mode, and synchronizes root manifest/checksum metadata.
 
 ## License
 

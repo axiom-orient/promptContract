@@ -9,6 +9,7 @@ import shutil
 import stat
 import subprocess
 import tempfile
+import tomllib
 import zipfile
 from pathlib import Path, PurePosixPath
 
@@ -200,11 +201,13 @@ def verify_archive(archive_path: Path) -> dict[str, object]:
 
 
 def main() -> int:
+    cargo = tomllib.loads((ROOT / "Cargo.toml").read_text(encoding="utf-8"))
+    version = cargo["package"]["version"]
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "output",
         nargs="?",
-        default=str(ROOT / "dist/promptContract-7.0.0.zip"),
+        default=str(ROOT / "dist" / f"promptContract-{version}.zip"),
     )
     parser.add_argument(
         "--sync-root-metadata",
