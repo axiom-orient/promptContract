@@ -1,7 +1,7 @@
 {
   "format": "prompt-contract-file-manifest/1",
   "revision": "prompt-contract-0.1.0-20261211.1",
-  "payload_files": 151,
+  "payload_files": 157,
   "files": [
     {
       "path": ".gitignore",
@@ -112,6 +112,12 @@
       "mode": "0644"
     },
     {
+      "path": "docs/PROVENANCE.md",
+      "bytes": 2698,
+      "sha256": "7e8dd66e7f5b0e136385e1d4c804eb1e78ccc95dddb3353b6cac8fdd8eaecc69",
+      "mode": "0644"
+    },
+    {
       "path": "docs/PROVIDER.md",
       "bytes": 9682,
       "sha256": "de2006973d2999e3290565e4b547668403350b681b64d16ea68239a555531f65",
@@ -163,6 +169,18 @@
       "path": "examples/agent-development-design.json",
       "bytes": 4009,
       "sha256": "c639a2c250b62d047e9f1b035db147cbdecfe70b000b0614a5221b70c875a910",
+      "mode": "0644"
+    },
+    {
+      "path": "examples/provenance-approved.json",
+      "bytes": 230,
+      "sha256": "4b34adb5158929e9e1140896aee6aefca3b599d07eb6d1143b5119eebbc42fc7",
+      "mode": "0644"
+    },
+    {
+      "path": "examples/provenance-gate.json",
+      "bytes": 209,
+      "sha256": "7a80e977526ff2d5dec0104928e6f37324ede5848cb9a8ad0d772fe9908532c5",
       "mode": "0644"
     },
     {
@@ -287,8 +305,8 @@
     },
     {
       "path": "schemas/contract.schema.json",
-      "bytes": 8715,
-      "sha256": "65264df19649e36efdf37c62ca963975986b7174bb56563319cb49273d464f63",
+      "bytes": 9590,
+      "sha256": "3b95a20771e3d5eca4a5866001cdb1efaec2bd7e54ded1093363acb6b7729e11",
       "mode": "0644"
     },
     {
@@ -325,6 +343,12 @@
       "path": "schemas/prompt-options.schema.json",
       "bytes": 1620,
       "sha256": "68ae350421a070e39718c7b3cd2c2ad1709eca946903ddab4bc7afdadf625e4d",
+      "mode": "0644"
+    },
+    {
+      "path": "schemas/provenance.schema.json",
+      "bytes": 471,
+      "sha256": "2f5112b72e0044e12ad085726c9c411df84e6453407da54f4c34336904cab886",
       "mode": "0644"
     },
     {
@@ -436,6 +460,12 @@
       "mode": "0755"
     },
     {
+      "path": "scripts/validate-provenance.py",
+      "bytes": 1915,
+      "sha256": "6adf651db4d7e671fa4158c9cf9fbc8c1262a6cb390bae6e9c76a709e650b631",
+      "mode": "0644"
+    },
+    {
       "path": "scripts/verify-static.sh",
       "bytes": 905,
       "sha256": "49dc3253803fa23de5e2f2852689ab772d6b6de6750ce4727aa922aa21402e53",
@@ -491,8 +521,8 @@
     },
     {
       "path": "src/contract.rs",
-      "bytes": 19735,
-      "sha256": "0c36f8822c33738cb5cb6faf105fddfe037b5468535d6515adcf0427409c1010",
+      "bytes": 21095,
+      "sha256": "ca5505e1d86dee66b5652746544981b040a59c97d36b763f18c8057988f45589",
       "mode": "0644"
     },
     {
@@ -503,8 +533,8 @@
     },
     {
       "path": "src/contract/render.rs",
-      "bytes": 7307,
-      "sha256": "0591bfab133020bcde89018bade7b8d750eeb84d4f4cad53c4f82bd28c669b67",
+      "bytes": 8260,
+      "sha256": "453b85626d435b5fe3cab1be926a1eba2dbe170155ea622b0114b2fc13365752",
       "mode": "0644"
     },
     {
@@ -557,8 +587,8 @@
     },
     {
       "path": "src/lib.rs",
-      "bytes": 2343,
-      "sha256": "ac78f2ba478c85ce706e3394e352a771a2ded61386313fe8f99c18419f2f00be",
+      "bytes": 2359,
+      "sha256": "33706dcd360d8f83cedacddf7c20bebe191308a3c4c3bc322da557b614534611",
       "mode": "0644"
     },
     {
@@ -595,6 +625,12 @@
       "path": "src/prompt_profile.rs",
       "bytes": 8319,
       "sha256": "e9c34efd41314af0a1f53b36f83e1b20a2492d7f80c3d853667cccf393036c21",
+      "mode": "0644"
+    },
+    {
+      "path": "src/provenance.rs",
+      "bytes": 8329,
+      "sha256": "f4d5856c23bc7c862cca69ea184f002448016120b799403fe5aaae03bddaa73e",
       "mode": "0644"
     },
     {

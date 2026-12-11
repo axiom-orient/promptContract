@@ -11,6 +11,7 @@ mod mcp;
 mod mental_models;
 mod outcome;
 pub mod prompt_profile;
+mod provenance;
 mod provider;
 mod provider_fit;
 pub mod provider_protocol;

@@ -3,6 +3,7 @@ mod common;
 use crate::json::{
     DecodeError, JsonValue, into_object, take_required, take_string, take_string_array,
 };
+use crate::provenance::Provenance;
 use crate::outcome::{COMPILER_ID, CompilationOutcome, Diagnostic};
 use common::{PromptLanguage, finish_object, take_language, take_object_array};
 
@@ -384,6 +385,7 @@ pub(crate) struct ContractRequest {
     candidate_identity: Vec<String>,
     unknowns: Vec<String>,
     response_requirements: Vec<String>,
+    provenance: Option<Provenance>,
 }
 
 impl ContractRequest {
@@ -433,13 +435,18 @@ impl ContractRequest {
             candidate_identity: take_string_array(&mut fields, "candidate_identity", path)?,
             unknowns: take_string_array(&mut fields, "unknowns", path)?,
             response_requirements: take_string_array(&mut fields, "response_requirements", path)?,
+            provenance: match fields.remove("provenance") {
+                None => None,
+                Some(JsonValue::Null) => None,
+                Some(value) => Some(Provenance::from_json(value)?),
+            },
         };
         finish_object(fields, path)?;
         Ok(result)
     }
 
     pub(crate) fn to_json(&self) -> JsonValue {
-        JsonValue::object([
+        let mut entries: Vec<(&str, JsonValue)> = vec![
             (
                 "acceptance_criteria",
                 JsonValue::strings(&self.acceptance_criteria),
@@ -489,7 +496,11 @@ impl ContractRequest {
             ("unknowns", JsonValue::strings(&self.unknowns)),
             ("verification", JsonValue::strings(&self.verification)),
             ("work_items", JsonValue::strings(&self.work_items)),
-        ])
+        ];
+        if let Some(provenance) = &self.provenance {
+            entries.push(("provenance", provenance.to_json()));
+        }
+        JsonValue::object(entries)
     }
 }
 
@@ -533,7 +544,32 @@ pub(crate) fn compile_contract_with_options(
             .mental_models
             .iter()
             .any(|model| model.id.trim() == "agent-native-contract");
-    let diagnostics = validate::validate_contract_request(request);
+    let mut diagnostics = validate::validate_contract_request(request);
+    // Rule-of-Two gate. Human approval is recorded on the provenance
+    // field itself (human_approved, default false). Only a human
+    // sets it; required_approvals lists gates that must exist,
+    // it is not approval.
+    let has_untrusted = request
+        .provenance
+        .as_ref()
+        .is_some_and(|provenance| !provenance.trusted);
+    if has_untrusted {
+        let gate = crate::provenance::check_gate(
+            request.authority.maximum_level.as_str(),
+            true,
+            request
+                .provenance
+                .as_ref()
+                .is_some_and(|provenance| provenance.human_approved),
+        );
+        if let Err(error) = gate {
+            diagnostics.push(Diagnostic::error(
+                crate::provenance::RULE_OF_TWO,
+                error.path,
+                error.message,
+            ));
+        }
+    }
     let prompt = if !diagnostics.is_empty() {
         None
     } else {

@@ -256,6 +256,50 @@
       "maxItems": 5,
       "type": "array"
     },
+    "provenance": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "trusted": {
+                "const": false
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "nonce"
+            ]
+          }
+        }
+      ],
+      "properties": {
+        "human_approved": {
+          "default": false,
+          "type": "boolean"
+        },
+        "nonce": {
+          "maxLength": 32,
+          "minLength": 1,
+          "pattern": "\\S+",
+          "type": "string"
+        },
+        "source": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "trusted": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "source",
+        "trusted"
+      ],
+      "type": "object"
+    },
     "repository_context": {
       "items": {
         "minLength": 1,
