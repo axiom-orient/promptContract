@@ -1,0 +1,145 @@
+{
+  "language": "ko",
+  "task": "파일 기반 작업 큐의 중복 실행과 충돌을 제거하고 재시작 후에도 완료 상태를 정확히 복구한다.",
+  "classification": {
+    "lifecycle_gate": "build",
+    "control": "executor",
+    "primary_mode": "builder",
+    "risk_tier": "r2",
+    "selection_evidence": [
+      "저장소의 실제 구현 결함을 수정하고 직접 검증하는 작업이므로 lifecycle_gate=build와 control=executor를 선택한다.",
+      "검증된 아이디어를 실제 상태·저장·프로세스 경계에 연결해야 하므로 primary_mode=builder다.",
+      "공개 계약과 여러 책임 경계에 영향을 주지만 외부·파괴 작업은 허용하지 않으므로 risk_tier=r2다."
+    ]
+  },
+  "mental_models": [
+    {
+      "id": "parnas-information-hiding",
+      "lens": "Which state, persistence, and process decisions can change independently, and is each isolated behind one explicit boundary?",
+      "decision": "Keep queue state, persistence, and worker execution behind separate boundaries; adapters must not mutate domain state directly."
+    },
+    {
+      "id": "dora-small-batches",
+      "lens": "What is the smallest end-to-end queue change that can be implemented and directly verified without creating an untested handoff?",
+      "decision": "Choose the smallest queue state-transition slice that proves duplicate-execution and restart-recovery behavior before expanding scope."
+    }
+  ],
+  "input_artifacts": [
+    {
+      "path": ".",
+      "role": "canonical repository source tree",
+      "required": true
+    }
+  ],
+  "repository_context": [
+    "작업 정의는 JSON 파일이며 워커 프로세스가 병렬로 처리한다.",
+    "현재 완료 여부는 출력 파일 존재만으로 판단한다."
+  ],
+  "source_of_truth": [
+    "실제 워커 실행 결과와 종료 코드",
+    "큐 상태 파일과 원자적 파일 교체 결과",
+    "통합 테스트의 재시작 동작",
+    "현재 코드, 설정, 공개 JSON 계약",
+    "유지되는 문서와 주석"
+  ],
+  "scope": [
+    "작업 상태 전이, 임대, 파일 게시, 자식 프로세스 결과 검증",
+    "동시 실행과 재시작 회귀 테스트"
+  ],
+  "non_scope": [
+    "공개 JSON 작업 형식 변경",
+    "새 원격 큐 서비스 도입",
+    "운영 배포"
+  ],
+  "authority": {
+    "maximum_level": "local_write",
+    "allowed_actions": [
+      "명시 범위의 로컬 소스와 테스트 수정",
+      "비파괴 build, test, lint, runtime 검증"
+    ],
+    "prohibited_actions": [
+      "원격 저장소 또는 운영 상태 변경",
+      "테스트 약화, silent fallback, fake success"
+    ],
+    "required_approvals": []
+  },
+  "requirements": [
+    "작업 ID마다 동시에 하나의 실행 권한만 존재해야 한다.",
+    "완료 기록은 출력 검증 성공 뒤에만 게시한다.",
+    "프로세스 종료 후 실행 중 작업은 재처리 가능 상태로 복구한다."
+  ],
+  "constraints": [
+    "기존 공개 JSON 작업 형식을 유지한다.",
+    "상태와 출력의 원자적 게시 경계를 분리한다.",
+    "환경상 실행하지 못한 검증을 성공으로 표현하지 않는다."
+  ],
+  "architecture_boundaries": [
+    {
+      "name": "domain",
+      "responsibility": "작업 상태 전이와 불변식을 소유한다.",
+      "must_not": [
+        "파일 시스템 호출",
+        "프로세스 생성"
+      ]
+    },
+    {
+      "name": "repository",
+      "responsibility": "상태 파일 잠금, 직렬화, 원자적 교체를 소유한다.",
+      "must_not": [
+        "작업 성공 여부 추정",
+        "워커 정책 결정"
+      ]
+    },
+    {
+      "name": "worker_adapter",
+      "responsibility": "자식 프로세스 실행, 제한 시간, 종료 코드와 출력 검증을 소유한다.",
+      "must_not": [
+        "canonical 상태 직접 수정",
+        "실패 은폐"
+      ]
+    }
+  ],
+  "deliverables": [
+    "수정된 상태 전이와 저장 경계",
+    "동시성·강제 종료·재시작 회귀 테스트",
+    "변경 위치와 실제 검증 결과"
+  ],
+  "acceptance_criteria": [
+    "중복 실행 테스트 100회에서 단일 실행 권한이 유지된다.",
+    "모든 강제 종료 지점에서 재시작 후 일관된 상태로 수렴한다.",
+    "완료 상태에는 검증된 출력 해시가 존재한다.",
+    "전체 테스트와 정적 검사가 동일 revision에서 통과한다."
+  ],
+  "work_items": [
+    "현재 상태 전이와 파일 쓰기 순서를 테스트로 재현한다.",
+    "작업 ID 단위 임대 상태와 만료 규칙을 domain에 추가한다.",
+    "상태 파일을 임시 파일 기록, fsync, rename 순서로 게시한다.",
+    "출력 검증 뒤 완료 전이를 수행하고 중간 실패는 재처리 가능 상태로 남긴다.",
+    "동시 실행, 강제 종료, 재시작 회귀 테스트를 추가한다."
+  ],
+  "failure_scenarios": [
+    "상태 파일 기록 중 프로세스 종료",
+    "출력 생성 뒤 완료 기록 전에 프로세스 종료",
+    "동일 작업을 두 워커가 동시에 획득",
+    "손상된 상태 파일로 재시작하고 실패 후 복구 가능한 상태로 되돌린다",
+    "자식 프로세스 제한 시간 초과"
+  ],
+  "verification": [
+    "상태 전이 단위 테스트",
+    "두 워커 경쟁 통합 테스트",
+    "각 게시 단계 강제 종료 후 복구 테스트",
+    "손상 파일 거부 테스트",
+    "완료 출력 해시 불일치 테스트"
+  ],
+  "candidate_identity": [
+    "작업 시작 시 현재 source tree와 revision 또는 source hash를 기록한다.",
+    "검증은 동일 candidate에서 실행한다."
+  ],
+  "unknowns": [
+    "현재 파일 잠금 구현이 플랫폼별 advisory lock 의미를 동일하게 보장하는지 미확인"
+  ],
+  "response_requirements": [
+    "수정 파일, 불변식, 실패 경로, 실행 명령, 검증 결과를 포함한다.",
+    "검증 상태를 PASS, FAIL, NOT_RUN_ENVIRONMENT, NOT_RUN_TOOLCHAIN, NOT_RUN_EXTERNAL, STATICALLY_REVIEWED, UNKNOWN으로 구분한다."
+  ]
+}

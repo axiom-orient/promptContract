@@ -1,0 +1,37 @@
+{
+  "baseline": "promptContract-6.0.0-astra.zip",
+  "candidateRevision": "prompt-contract-7.0.0-20260905.1",
+  "oldPayloadFiles": 141,
+  "newPayloadFiles": 147,
+  "deleted": [
+    "docs/RESEARCH_ASTRA_20260905.md",
+    "prompts/astra.json",
+    "research/astra.sources.json",
+    "src/contract/render/astra.rs"
+  ],
+  "expectedDeleted": [
+    "docs/RESEARCH_ASTRA_20260905.md",
+    "prompts/astra.json",
+    "research/astra.sources.json",
+    "src/contract/render/astra.rs"
+  ],
+  "unexpectedDeleted": [],
+  "added": [
+    "docs/AGENT_NATIVE_TOOL_DESIGN.md",
+    "docs/LOSS_CHECK_7_0.json",
+    "docs/RESEARCH_DEFAULT_20260905.md",
+    "docs/RESEARCH_FRONTIER_20260905.md",
+    "prompts/default.json",
+    "prompts/frontier.json",
+    "research/default.sources.json",
+    "research/frontier.sources.json",
+    "src/contract/render/default.rs",
+    "src/contract/render/frontier.rs"
+  ],
+  "changedCount": 45,
+  "unchangedCount": 92,
+  "vendorFileCount": 41,
+  "vendorPathsExact": true,
+  "vendorContentExact": true,
+  "verdict": "PASS_NO_ACCIDENTAL_DELETION"
+}

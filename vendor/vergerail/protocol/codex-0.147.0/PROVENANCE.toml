@@ -1,0 +1,15 @@
+provider = "openai-codex"
+version = "0.147.0"
+tag = "rust-v0.147.0"
+commit = "be6e8eac029b183056b7e4402879f15d2c85f61b"
+source_archive = "openai/codex refs/tags/rust-v0.147.0"
+source_archive_url = "https://github.com/openai/codex/archive/refs/tags/rust-v0.147.0.tar.gz"
+source_archive_bytes = 11175207
+source_archive_sha256 = "355bde4b40d5ba6deea2e469d36f91708315729f3e84c9c69cce6b041a5ba593"
+source_path = "codex-rs/app-server-protocol/schema/json/codex_app_server_protocol.v2.schemas.json"
+schema_raw_bytes = 513375
+schema_raw_sha256 = "f3dec1e031d99a420b137b903f02196d4325eece57620c925bb7130b25f168d2"
+schema_canonical_bytes = 282396
+schema_canonical_sha256 = "9c8a7d0c96b8e33a989c7d0b178f271ec80d19aba90b9631c978fc985d289ff6"
+canonicalization = "recursive lexical object-key sort; array order preserved; compact UTF-8 JSON"
+format = "JSON Schema draft-07 bundle"

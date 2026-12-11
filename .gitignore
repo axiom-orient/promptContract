@@ -1,0 +1,8 @@
+/target/
+/dist/
+.gjc/
+/__pycache__/
+.pytest_cache/
+*.pyc
+*.log
+.DS_Store

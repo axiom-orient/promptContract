@@ -1,0 +1,33 @@
+{
+  "receiptVersion": 1,
+  "observedOn": "2026-08-15",
+  "status": "compiled",
+  "stage": "G0",
+  "provider": {
+    "adapter": "vergerail-codex-app-server",
+    "model": "gpt-5.6-sol",
+    "attempts": 1,
+    "usage": {
+      "inputTokens": 8227,
+      "cachedInputTokens": 1792,
+      "outputTokens": 2140,
+      "reasoningOutputTokens": 681,
+      "totalTokens": 10367,
+      "modelContextWindow": 258400
+    }
+  },
+  "prompt": {
+    "chars": 2834,
+    "sha256": "7a109223f0661892acfbc32a9f5f3be9162b32220ccf994dfb58e3190840e73e",
+    "sections": {
+      "# Goal": true,
+      "## Context": true,
+      "## Guidance": true,
+      "## Done": true
+    }
+  },
+  "authority": "read_only",
+  "stageRequirement": [
+    "G0 — 요청, 현재 상태, 제약, 실행 경로를 증거로 관찰한다. Execution budget: at most 4 turns and 8 tool calls; use targeted reads and bounded tool output. checks: none; next: G1; rollback: none"
+  ]
+}

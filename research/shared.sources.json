@@ -1,0 +1,37 @@
+{
+  "checkedOn": "2026-12-11",
+  "method": "Individual entries carry their own access dates. Target profiles use the September evidence. The December agent-development supplement applies to agent tasks. Historical Mental Model provenance is documented separately.",
+  "sources": [
+    {
+      "id": "AN-GUIDE-202609",
+      "title": "Agent-Native Tool Design — Core Laws & Design Guide",
+      "path": "docs/AGENT_NATIVE_TOOL_DESIGN.md",
+      "checkedOn": "2026-09-05",
+      "publishedOn": "2026-09",
+      "applicability": "Local design authority derived from the user-provided 2026.09 guide: addressable state, bounded transitions, external authority, evidence, independent verification, recovery and context efficiency."
+    },
+    {
+      "id": "ARXIV-ORCHESTRATION-20260801",
+      "title": "When Does LLM Orchestration Pay Off? A Controlled Evaluation of Accuracy, Cost, and Task Difficulty",
+      "url": "https://arxiv.org/abs/2608.00685",
+      "checkedOn": "2026-09-05",
+      "publishedOn": "2026-08-01",
+      "applicability": "Recent controlled evidence that orchestration gains are model/task dependent and can cost 2–4× tokens; used only to avoid mandatory multi-agent prompting."
+    },
+    {
+      "id": "ARXIV-PROGROUTER-20260826",
+      "title": "ProgRouter: Online Progress-Guided Orchestration for Multi-Agent LLM Workflows under Quality-Cost Tradeoffs",
+      "url": "https://arxiv.org/abs/2608.25992",
+      "checkedOn": "2026-09-05",
+      "publishedOn": "2026-08-26",
+      "applicability": "Recent evidence for progress-aware routing under quality/cost constraints; not implemented as a router and not treated as proof that multi-agent execution is always beneficial."
+    },
+    {
+      "id": "AGENT-DEVELOPMENT-20261211",
+      "title": "Agent development references",
+      "path": "research/agent-development.md",
+      "checkedOn": "2026-12-11",
+      "applicability": "Scoped to the agent_development case and contracts selecting the agent-native-contract lens. Each entry states its own stack or decision boundary."
+    }
+  ]
+}

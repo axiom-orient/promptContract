@@ -1,0 +1,95 @@
+{
+  "language": "en",
+  "task": "Review the frozen implementation diff for correctness, security, compatibility, and failure-recovery defects.",
+  "classification": {
+    "lifecycle_gate": "verify",
+    "control": "judge",
+    "primary_mode": "maintainer",
+    "risk_tier": "r2",
+    "selection_evidence": [
+      "The reviewer must issue independent criterion-level findings without repairing the candidate.",
+      "The review concerns public boundaries, hostile inputs, and incomplete failure evidence."
+    ]
+  },
+  "mental_models": [
+    {
+      "id": "nist-ssdf",
+      "lens": "Which security practice belongs at this review gate, and what direct evidence proves it on the frozen diff?",
+      "decision": "Require a finding or explicit evidence for each affected input, authorization, secret, and dependency boundary before accepting the diff."
+    },
+    {
+      "id": "parnas-information-hiding",
+      "lens": "Which changed responsibility or public contract can vary independently, and does the diff preserve that boundary?",
+      "decision": "Reject boundary leakage or compatibility drift; accept only when each change reason remains owned by an explicit component."
+    }
+  ],
+  "input_artifacts": [
+    {
+      "path": ".",
+      "role": "canonical repository and frozen implementation diff",
+      "required": true
+    }
+  ],
+  "repository_context": [
+    "The candidate is frozen; findings require a reachable path, impact, and evidence."
+  ],
+  "source_of_truth": [
+    "frozen diff, callers, and public contracts",
+    "tests, logs, and executed security/failure probes"
+  ],
+  "scope": [
+    "correctness, compatibility, state, concurrency, failure/recovery, tests, and security boundaries"
+  ],
+  "non_scope": [
+    "style, unrelated findings, source edits, feature expansion, or unsupported production claims"
+  ],
+  "authority": {
+    "maximum_level": "read_only",
+    "allowed_actions": [
+      "read the candidate and run bounded non-destructive checks"
+    ],
+    "prohibited_actions": [
+      "modify candidate artifacts or promote warnings without a reachable path and impact"
+    ],
+    "required_approvals": []
+  },
+  "requirements": [
+    "Trace each change through callers and boundaries; check malformed input, cancellation, timeout, retry, cleanup, rollback, and partial failure."
+  ],
+  "constraints": [
+    "Keep the candidate frozen; each finding needs condition, impact, path, evidence, confidence, and repair direction."
+  ],
+  "architecture_boundaries": [],
+  "deliverables": [
+    "findings-first verdict with severity, reachability, impact, evidence, repair direction, gaps, and re-review conditions"
+  ],
+  "acceptance_criteria": [
+    "Every actionable finding is reproducible or clearly marked NOT PROVEN.",
+    "No candidate mutation occurs and the verdict distinguishes clean evidence from missing environment coverage."
+  ],
+  "work_items": [
+    "Freeze candidate identity and map changed files to all callers, contracts, and tests.",
+    "Probe correctness, security, compatibility, state, failure, and recovery; record P0-P3 findings.",
+    "Issue the verdict and exact re-review conditions without changing the candidate."
+  ],
+  "failure_scenarios": [
+    "A path accepts malformed or unauthorized input.",
+    "Failure handling leaves inconsistent state or duplicate effects.",
+    "A weak test or unavailable runtime prevents proof."
+  ],
+  "verification": [
+    "diff and caller-path inspection",
+    "read-only contract, schema, static, failure probes, tests, and logs on the same candidate",
+    "reproduce each actionable defect when environment permits"
+  ],
+  "candidate_identity": [
+    "Record revision, diff, dependency/configuration identity; do not reuse evidence after change."
+  ],
+  "unknowns": [
+    "Production routing, load, and target-only behavior need runtime evidence."
+  ],
+  "response_requirements": [
+    "Lead with verdict and highest-severity findings.",
+    "Use PASS only with evidence and no finding; otherwise report CHANGES_REQUIRED, NEEDS_ENVIRONMENT_VALIDATION, or INSUFFICIENT_EVIDENCE."
+  ]
+}

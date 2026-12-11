@@ -1,0 +1,242 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://promptcontract.local/schemas/prompt-library.schema.json",
+  "title": "promptContract Prompt Library",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "prompts"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "prompts": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "$ref": "#/$defs/prompt"
+      }
+    }
+  },
+  "$defs": {
+    "provider": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "adapter",
+        "model",
+        "attempts"
+      ],
+      "properties": {
+        "adapter": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "attempts": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "usage": {
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      }
+    },
+    "prompt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "prompt",
+        "contract",
+        "provider",
+        "stageId",
+        "stageName",
+        "createdAt",
+        "lastUsedAt",
+        "useCount"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 524288
+        },
+        "contract": {
+          "type": "object"
+        },
+        "provider": {
+          "$ref": "#/$defs/provider"
+        },
+        "stageId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Recorded stage identity at generation time."
+        },
+        "stageName": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "createdAt": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "lastUsedAt": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "useCount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "rendering": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "target",
+                "model",
+                "resolvedCase",
+                "profileId",
+                "strategy",
+                "researchedAsOf",
+                "sourceIds",
+                "qualification"
+              ],
+              "properties": {
+                "target": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "type"
+                      ],
+                      "properties": {
+                        "type": {
+                          "const": "frontier"
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "type"
+                      ],
+                      "properties": {
+                        "type": {
+                          "const": "default"
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "type"
+                      ],
+                      "properties": {
+                        "type": {
+                          "const": "previous"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "resolvedCase": {
+                  "type": "string",
+                  "enum": [
+                    "repository_analysis",
+                    "repository_comparison",
+                    "research",
+                    "product_definition",
+                    "architecture",
+                    "planning",
+                    "implementation",
+                    "debugging",
+                    "refactoring",
+                    "review",
+                    "verification",
+                    "ui_design",
+                    "release",
+                    "operations",
+                    "retirement",
+                    "agent_development",
+                    "structured_output"
+                  ]
+                },
+                "profileId": {
+                  "type": "string",
+                  "enum": [
+                    "frontier-20260905.1",
+                    "default-20260905.1",
+                    "previous-20260905.1"
+                  ]
+                },
+                "strategy": {
+                  "enum": [
+                    "frontier_autonomy",
+                    "lean_outcome",
+                    "explicit_workflow"
+                  ]
+                },
+                "researchedAsOf": {
+                  "const": "2026-09-05"
+                },
+                "sourceIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1
+                },
+                "qualification": {
+                  "const": "NOT_LIVE_EVALUATED"
+                },
+                "model": {
+                  "type": "string",
+                  "enum": [
+                    "gpt-6-astra",
+                    "gpt-5.6-sol",
+                    "gpt-4.1"
+                  ]
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "request"
+  ],
+  "properties": {
+    "request": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2048,
+      "pattern": "[\\s\\S]*\\S[\\s\\S]*"
+    },
+    "promptOptions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "target": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "type"
+              ],
+              "properties": {
+                "type": {
+                  "const": "frontier"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "type"
+              ],
+              "properties": {
+                "type": {
+                  "const": "default"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "type"
+              ],
+              "properties": {
+                "type": {
+                  "const": "previous"
+                }
+              }
+            }
+          ]
+        },
+        "case": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "repository_analysis",
+            "repository_comparison",
+            "research",
+            "product_definition",
+            "architecture",
+            "planning",
+            "implementation",
+            "debugging",
+            "refactoring",
+            "review",
+            "verification",
+            "ui_design",
+            "release",
+            "operations",
+            "retirement",
+            "agent_development",
+            "structured_output"
+          ]
+        }
+      },
+      "description": "Consumer prompt target only; each type maps to one fixed model and never changes provider selection or action authority. Default type is default, case auto."
+    }
+  }
+}

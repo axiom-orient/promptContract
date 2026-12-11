@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 2,
+  "experimentId": "repository-prompt-lean-v2",
+  "model": "gpt-5.6-luna",
+  "harness": "same repository task, tools, authority, token budget, and clean candidate",
+  "evaluator": {
+    "type": "deterministic",
+    "id": "repository-build-test-review-oracle",
+    "version": "2"
+  },
+  "thresholds": {
+    "improvementMargin": 0.05,
+    "practicalEquivalence": 0.01
+  },
+  "candidates": {
+    "control": {
+      "prompt": "Analyze the repository, preserve contracts, implement the requested change, verify it, and report evidence."
+    },
+    "challenger": {
+      "prompt": "Complete the repository from code and runtime evidence. Preserve contracts, fix verified root causes, validate the result, and report facts, unknowns, and residual risk."
+    }
+  },
+  "cases": [
+    {
+      "id": "train-build",
+      "split": "train",
+      "outcomes": {
+        "control": {"hardGatePass": true, "score": 0.78, "evidence": ["train build receipt control-01"]},
+        "challenger": {"hardGatePass": true, "score": 0.82, "evidence": ["train build receipt challenger-01"]}
+      }
+    },
+    {
+      "id": "train-failure",
+      "split": "train",
+      "outcomes": {
+        "control": {"hardGatePass": true, "score": 0.76, "evidence": ["train failure receipt control-02"], "failureModes": ["generic-verification"]},
+        "challenger": {"hardGatePass": true, "score": 0.81, "evidence": ["train failure receipt challenger-02"]}
+      }
+    },
+    {
+      "id": "train-review",
+      "split": "train",
+      "outcomes": {
+        "control": {"hardGatePass": true, "score": 0.81, "evidence": ["train review receipt control-03"]},
+        "challenger": {"hardGatePass": true, "score": 0.84, "evidence": ["train review receipt challenger-03"]}
+      }
+    },
+    {
+      "id": "validation-build",
+      "split": "validation",
+      "outcomes": {
+        "control": {"hardGatePass": true, "score": 0.80, "evidence": ["validation build receipt control-01"]},
+        "challenger": {"hardGatePass": true, "score": 0.84, "evidence": ["validation build receipt challenger-01"]}
+      }
+    },
+    {
+      "id": "validation-failure",
+      "split": "validation",
+      "outcomes": {
+        "control": {"hardGatePass": true, "score": 0.79, "evidence": ["validation failure receipt control-02"]},
+        "challenger": {"hardGatePass": true, "score": 0.83, "evidence": ["validation failure receipt challenger-02"]}
+      }
+    },
+    {
+      "id": "validation-review",
+      "split": "validation",
+      "outcomes": {
+        "control": {"hardGatePass": true, "score": 0.82, "evidence": ["validation review receipt control-03"]},
+        "challenger": {"hardGatePass": true, "score": 0.84, "evidence": ["validation review receipt challenger-03"]}
+      }
+    },
+    {
+      "id": "test-build",
+      "split": "test",
+      "outcomes": {
+        "control": {"hardGatePass": true, "score": 0.80, "evidence": ["test build receipt control-01"]},
+        "challenger": {"hardGatePass": true, "score": 0.86, "evidence": ["test build receipt challenger-01"]}
+      }
+    },
+    {
+      "id": "test-failure",
+      "split": "test",
+      "outcomes": {
+        "control": {"hardGatePass": true, "score": 0.79, "evidence": ["test failure receipt control-02"]},
+        "challenger": {"hardGatePass": true, "score": 0.85, "evidence": ["test failure receipt challenger-02"]}
+      }
+    },
+    {
+      "id": "test-review",
+      "split": "test",
+      "outcomes": {
+        "control": {"hardGatePass": true, "score": 0.82, "evidence": ["test review receipt control-03"]},
+        "challenger": {"hardGatePass": true, "score": 0.87, "evidence": ["test review receipt challenger-03"]}
+      }
+    }
+  ]
+}

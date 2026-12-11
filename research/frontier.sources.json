@@ -1,0 +1,32 @@
+{
+  "checkedOn": "2026-09-05",
+  "method": "Independent frontier-target review. Primary authority is live OpenAI documentation checked 2026-09-05; release and access dates are recorded separately.",
+  "sources": [
+    {
+      "id": "OA-ASTRA-GUIDE",
+      "title": "OpenAI Model guidance — GPT-6 Astra",
+      "url": "https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6-astra",
+      "checkedOn": "2026-09-05",
+      "publishedOn": null,
+      "locator": "Using GPT-6 Astra; Prompting best practices",
+      "applicability": "Astra-specific initiative, instruction sensitivity, style, delegation and verification behavior."
+    },
+    {
+      "id": "OA-ASTRA-MODEL",
+      "title": "OpenAI GPT-6 Astra model",
+      "url": "https://developers.openai.com/api/docs/models/gpt-6-astra",
+      "checkedOn": "2026-09-05",
+      "publishedOn": null,
+      "applicability": "Exact model slug and current API/model capabilities; account availability is not assumed."
+    },
+    {
+      "id": "OA-ASTRA-RELEASE",
+      "title": "OpenAI Release Notes — Introducing GPT-6 Astra",
+      "url": "https://openai.com/products/release-notes/",
+      "checkedOn": "2026-09-05",
+      "publishedOn": "2026-09-03",
+      "locator": "Sep 3, 2026",
+      "applicability": "Official release date and limited rollout. Corrects any assumption that first release was Sep 5."
+    }
+  ]
+}

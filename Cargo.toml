@@ -1,0 +1,59 @@
+[package]
+name = "prompt-contract"
+version = "7.0.0"
+edition = "2024"
+rust-version = "1.97.1"
+license = "BSD-2-Clause"
+description = "Provider-backed compiler for evidence-driven development work contracts"
+readme = "README.md"
+keywords = ["agents", "mcp", "prompt", "cli"]
+categories = ["command-line-utilities", "development-tools"]
+include = [
+  "Cargo.toml",
+  "Cargo.lock",
+  "LICENSE",
+  "NOTICE.md",
+  "README.md",
+  "AGENTS.md",
+  "REVISION",
+  "docs/**",
+  "examples/**",
+  "prompts/**",
+  "research/**",
+  "tests/**",
+  "schemas/**",
+  "scripts/**",
+  "src/**",
+  "ui/**",
+  "vendor/vergerail/**",
+]
+
+[dependencies]
+fs2 = "0.4.3"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.151"
+semver = "1.0.28"
+time = "0.3.55"
+tokio = { version = "1.53.1", features = ["macros", "rt", "time"] }
+ureq = { version = "3.4.0", default-features = false, features = ["rustls"] }
+vergerail = { path = "vendor/vergerail" }
+rustix = { version = "1.1.4", features = ["process"] }
+
+[[bin]]
+name = "prompt-contract"
+path = "src/main.rs"
+
+[[bin]]
+name = "prompt-contract-vergerail"
+path = "src/bin/prompt-contract-vergerail.rs"
+
+[[bin]]
+name = "prompt-contract-provider-session"
+path = "src/bin/prompt-contract-provider-session.rs"
+
+[lints.rust]
+unsafe_code = "forbid"
+unused_must_use = "deny"
+
+[lints.clippy]
+all = "warn"

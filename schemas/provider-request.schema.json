@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://prompt-contract.local/schemas/provider-request.schema.json",
+  "title": "promptContract provider request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "operation",
+    "requestId",
+    "conversation",
+    "settings"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "operation": {
+      "const": "draft-development-contract"
+    },
+    "requestId": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128
+    },
+    "conversation": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 24,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "role",
+          "content"
+        ],
+        "properties": {
+          "role": {
+            "enum": [
+              "user",
+              "assistant"
+            ]
+          },
+          "content": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8192
+          }
+        }
+      }
+    },
+    "settings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "workspace",
+        "responseLanguage",
+        "permission",
+        "mentalModels"
+      ],
+      "properties": {
+        "workspace": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "responseLanguage": {
+          "enum": [
+            "ko",
+            "en"
+          ]
+        },
+        "permission": {
+          "enum": [
+            "auto",
+            "read_only",
+            "local_write",
+            "external_side_effect"
+          ]
+        },
+        "mentalModels": {
+          "enum": [
+            "auto",
+            "off"
+          ]
+        },
+        "extraContext": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 4000
+        },
+        "promptOptions": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "target": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "type"
+                  ],
+                  "properties": {
+                    "type": {
+                      "const": "frontier"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "type"
+                  ],
+                  "properties": {
+                    "type": {
+                      "const": "default"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "type"
+                  ],
+                  "properties": {
+                    "type": {
+                      "const": "previous"
+                    }
+                  }
+                }
+              ]
+            },
+            "case": {
+              "type": "string",
+              "enum": [
+                "auto",
+                "repository_analysis",
+                "repository_comparison",
+                "research",
+                "product_definition",
+                "architecture",
+                "planning",
+                "implementation",
+                "debugging",
+                "refactoring",
+                "review",
+                "verification",
+                "ui_design",
+                "release",
+                "operations",
+                "retirement",
+                "agent_development",
+                "structured_output"
+              ]
+            }
+          },
+          "description": "Consumer prompt target only; each type maps to one fixed model and never changes provider selection or action authority. Default type is default, case auto."
+        }
+      }
+    },
+    "currentContract": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  }
+}

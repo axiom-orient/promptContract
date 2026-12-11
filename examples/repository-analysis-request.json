@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "operation": "draft-development-contract",
+  "requestId": "repository-analysis-quality-0001",
+  "conversation": [
+    {
+      "role": "user",
+      "content": "이 promptContract 저장소를 실제로 분석하고, 빌드·실행 가능한 완성형 미니멀 제품으로 개선한 뒤 독립적으로 검토해줘. `cargo build --release --locked` 및 `cargo test --locked`, CLI, MCP 네 도구, loopback UI의 모든 사용자 이벤트, Vergerail provider의 질문·생성·오류·재시작 경로를 실제 명령과 관찰 결과로 검증해야 해. 이 검증 목적의 인증된 Vergerail provider 호출은 허용한다. fixture 결과를 실제 LLM 품질 증거로 사용하지 말고, 사용자 요청과 저장소 이름을 보존하며 사실·추론·미확인을 구분해. 분석 → 개선 → 검토 단계를 산출물과 완료 기준에 명시하고, 관련 멘탈 모델은 선택 근거가 있을 때만 사용해."
+    }
+  ],
+  "settings": {
+    "workspace": ".",
+    "responseLanguage": "ko",
+    "permission": "external_side_effect",
+    "mentalModels": "auto"
+  }
+}

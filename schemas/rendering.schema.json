@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "target",
+    "model",
+    "resolvedCase",
+    "profileId",
+    "strategy",
+    "researchedAsOf",
+    "sourceIds",
+    "qualification"
+  ],
+  "properties": {
+    "target": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "const": "frontier"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "const": "default"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "const": "previous"
+            }
+          }
+        }
+      ]
+    },
+    "resolvedCase": {
+      "type": "string",
+      "enum": [
+        "repository_analysis",
+        "repository_comparison",
+        "research",
+        "product_definition",
+        "architecture",
+        "planning",
+        "implementation",
+        "debugging",
+        "refactoring",
+        "review",
+        "verification",
+        "ui_design",
+        "release",
+        "operations",
+        "retirement",
+        "agent_development",
+        "structured_output"
+      ]
+    },
+    "profileId": {
+      "type": "string",
+      "enum": [
+        "frontier-20260905.1",
+        "default-20260905.1",
+        "previous-20260905.1"
+      ]
+    },
+    "strategy": {
+      "enum": [
+        "frontier_autonomy",
+        "lean_outcome",
+        "explicit_workflow"
+      ]
+    },
+    "researchedAsOf": {
+      "const": "2026-09-05"
+    },
+    "sourceIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "qualification": {
+      "const": "NOT_LIVE_EVALUATED"
+    },
+    "model": {
+      "type": "string",
+      "enum": [
+        "gpt-6-astra",
+        "gpt-5.6-sol",
+        "gpt-4.1"
+      ]
+    }
+  }
+}

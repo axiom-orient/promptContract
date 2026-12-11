@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>프롬프트 작업 공간</title>
+  <meta name="description" content="오른쪽에서 의도를 설명하고 왼쪽에서 실행 가능한 개발 프롬프트를 확인하세요.">
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
+
+  <header id="site-header" class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="처음으로">
+        <span class="brand-mark" aria-hidden="true">P</span>
+      </a>
+      <nav class="top-navigation" aria-label="프롬프트 작업 방식과 개발 단계">
+        <h1 id="workflow-title" class="sr-only">프롬프트 작업 공간</h1>
+        <div class="nav-row">
+          <div class="mode-switch" role="group" aria-label="프롬프트 생성 방식">
+            <button id="mode-general" class="mode-button" type="button" aria-pressed="true">일반</button>
+            <button id="mode-stage" class="mode-button" type="button" aria-pressed="false">개발</button>
+          </div>
+          <button id="stage-picker-toggle" class="stage-trigger" type="button" aria-controls="stage-picker" aria-expanded="false" hidden>
+            <span>작업 유형</span>
+            <strong id="stage-summary">선택</strong>
+            <span class="stage-trigger-icon" aria-hidden="true">⌄</span>
+          </button>
+        </div>
+        <section id="stage-picker" class="stage-navigator" aria-labelledby="stage-title" hidden>
+          <div class="picker-heading">
+            <h2 id="stage-title">개발 작업 선택</h2>
+            <button id="stage-picker-close" class="icon-button" type="button" aria-label="작업 유형 선택 닫기">×</button>
+          </div>
+          <ul id="stage-map" class="stage-map" aria-label="개발 작업 유형"></ul>
+          <div id="stage-detail" class="stage-detail" hidden></div>
+        </section>
+      </nav>
+      <div class="global-search">
+        <label class="sr-only" for="library-search">저장된 프롬프트 검색</label>
+        <input id="library-search" class="library-search" type="search" autocomplete="off" placeholder="프롬프트 검색">
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-shell">
+    <div class="workspace-grid">
+      <section class="prompt-panel" aria-labelledby="prompt-panel-title">
+        <div class="panel-head">
+          <div>
+            <span class="eyebrow">OUTPUT</span>
+            <h1 id="prompt-panel-title">결과</h1>
+          </div>
+        </div>
+
+        <fieldset class="target-controls">
+          <legend>결과 프롬프트 대상</legend>
+          <label for="prompt-type">타입</label>
+          <select id="prompt-type">
+            <option value="default">Default · GPT‑5.6 Sol</option>
+            <option value="frontier">Frontier · GPT‑6 Astra</option>
+            <option value="previous">Previous · GPT‑4.1</option>
+          </select>
+          <label for="prompt-case">작업 케이스</label>
+          <select id="prompt-case"><option value="auto">계약 분류에서 자동 선택</option></select>
+          <button id="rerender-prompt" class="button secondary" type="button" disabled>현재 계약으로 다시 출력</button>
+          <p class="target-note">생성용 LLM이 아닌, 결과물을 사용할 모델입니다. 재출력은 LLM을 호출하지 않으며 보관함에 추가 저장하지 않습니다.</p>
+        </fieldset>
+        <p id="rendering-info" class="rendering-info" role="status">조사 기준 2026‑09‑05 · 모델 실측 평가 전</p>
+
+        <div id="prompt-empty" class="prompt-empty">
+          <span class="empty-mark" aria-hidden="true">P</span>
+          <h2>결과 없음</h2>
+        </div>
+
+        <section id="result" class="result" hidden aria-labelledby="result-title">
+          <div class="result-heading">
+            <div>
+              <span class="eyebrow">GENERATED PROMPT</span>
+              <h2 id="result-title" tabindex="-1">생성 결과</h2>
+            </div>
+            <button id="new-conversation" class="button quiet" type="button">새 대화</button>
+          </div>
+          <p id="fixture-notice" class="fixture-notice" hidden>테스트용 고정 예시입니다. 실제 LLM 생성 결과가 아닙니다.</p>
+          <div class="result-actions">
+            <button id="copy-prompt" class="button primary" type="button" aria-label="생성된 프롬프트 복사">복사</button>
+            <button id="download-prompt" class="button secondary" type="button" aria-label="생성된 프롬프트 Markdown 저장">저장</button>
+          </div>
+          <div class="prompt-tools">
+            <label for="prompt-search">이 프롬프트 안에서 찾기</label>
+            <div class="prompt-search-row">
+              <input id="prompt-search" type="search" autocomplete="off" placeholder="단어 또는 문구 입력">
+              <span id="prompt-search-count" aria-live="polite">검색어를 입력하세요</span>
+            </div>
+          </div>
+          <pre id="prompt-output" tabindex="0"></pre>
+        </section>
+      </section>
+
+      <section class="chat-panel" aria-labelledby="page-title">
+        <div class="panel-head chat-head">
+          <div>
+            <span class="eyebrow">INTENT</span>
+            <h1 id="page-title">대화</h1>
+          </div>
+        </div>
+
+        <div id="conversation" class="conversation" aria-live="polite" aria-relevant="additions text">
+          <article class="message assistant-message">
+            <div class="avatar" aria-hidden="true">P</div>
+            <div class="bubble"><p>작업을 한두 문장으로 말해 주세요.</p></div>
+          </article>
+        </div>
+
+        <div id="question-actions" class="question-actions" hidden></div>
+
+        <form id="composer" class="composer" novalidate>
+          <p id="stage-guidance" class="stage-guidance" hidden></p>
+          <label class="sr-only" for="message-input">요청 또는 답변</label>
+          <textarea id="message-input" rows="4" maxlength="2400" required placeholder="무엇을 만들까요?"></textarea>
+          <label id="release-permission" class="release-permission" hidden>
+            <input id="release-approval" type="checkbox">
+            요청에 적은 배포 범위를 실행 에이전트에 승인합니다.
+          </label>
+          <div class="composer-footer">
+            <span class="sr-only">Enter 전송, Shift+Enter 줄바꿈</span>
+            <button id="send-button" class="button primary" type="submit">생성</button>
+          </div>
+        </form>
+
+        <div id="error-panel" class="error-panel" role="alert" tabindex="-1" hidden>
+          <h2>생성하지 못했습니다.</h2>
+          <ul id="error-list"></ul>
+        </div>
+      </section>
+    </div>
+
+    <section class="library-dock" aria-labelledby="library-title">
+      <div class="section-heading library-heading">
+        <div>
+          <span class="eyebrow">LIBRARY</span>
+          <h2 id="library-title">프롬프트 보관함</h2>
+        </div>
+        <span id="library-count" class="section-meta">0개</span>
+      </div>
+      <div id="library-empty" class="library-empty">아직 저장된 프롬프트가 없습니다.</div>
+      <ul id="library-list" class="library-list"></ul>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

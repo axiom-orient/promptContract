@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 2,
+  "kind": "corpus",
+  "corpusId": "repository-prompt-candidates-v1",
+  "basePrompt": "# Goal\nComplete the repository from code and runtime evidence.",
+  "topK": 3,
+  "minimumSupport": 2,
+  "minimumScoreLift": 0.05,
+  "prompts": [
+    {
+      "id": "candidate-01",
+      "prompt": "# Goal\nComplete the repository from code and runtime evidence.\nPreserve public contracts.",
+      "rank": 1,
+      "score": 0.94,
+      "hardGatePass": true
+    },
+    {
+      "id": "candidate-02",
+      "prompt": "# Goal\nComplete the repository from code and runtime evidence.\nPreserve public contracts.",
+      "rank": 2,
+      "score": 0.91,
+      "hardGatePass": true
+    },
+    {
+      "id": "candidate-03",
+      "prompt": "# Goal\nComplete the repository from code and runtime evidence.\nPreserve public contracts.",
+      "rank": 3,
+      "score": 0.89,
+      "hardGatePass": true
+    },
+    {
+      "id": "candidate-04",
+      "prompt": "# Goal\nComplete the repository from code and runtime evidence.",
+      "rank": 4,
+      "score": 0.63,
+      "hardGatePass": true
+    }
+  ]
+}

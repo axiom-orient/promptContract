@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://promptcontract.local/schemas/prompt-fragment-corpus.schema.json",
+  "title": "Prompt fragment analysis corpus",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "kind",
+    "corpusId",
+    "basePrompt",
+    "prompts",
+    "topK",
+    "minimumSupport",
+    "minimumScoreLift"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 2
+    },
+    "kind": {
+      "const": "corpus"
+    },
+    "corpusId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "basePrompt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "prompts": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "prompt",
+          "rank",
+          "score",
+          "hardGatePass"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "prompt": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rank": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "hardGatePass": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "topK": {
+      "type": "integer",
+      "minimum": 2
+    },
+    "minimumSupport": {
+      "type": "integer",
+      "minimum": 2
+    },
+    "minimumScoreLift": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    }
+  }
+}

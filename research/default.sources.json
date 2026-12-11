@@ -1,0 +1,23 @@
+{
+  "checkedOn": "2026-09-05",
+  "method": "Independent default-target review of the live GPT-5.6 guide and exact Sol model page; no Astra-specific behavior is inferred into this target.",
+  "sources": [
+    {
+      "id": "OA-56-GUIDE",
+      "title": "OpenAI Model guidance — GPT-5.6",
+      "url": "https://developers.openai.com/api/docs/guides/latest-model?model=gpt-5.6",
+      "checkedOn": "2026-09-05",
+      "publishedOn": null,
+      "locator": "Using GPT-5.6; Prompting best practices",
+      "applicability": "Leaner prompts, autonomy/approval boundaries, response control, model-specific tool orchestration."
+    },
+    {
+      "id": "OA-56-MODEL",
+      "title": "OpenAI GPT-5.6 Sol model",
+      "url": "https://developers.openai.com/api/docs/models/gpt-5.6-sol",
+      "checkedOn": "2026-09-05",
+      "publishedOn": null,
+      "applicability": "Exact default consumer slug and supported reasoning/tool capabilities."
+    }
+  ]
+}

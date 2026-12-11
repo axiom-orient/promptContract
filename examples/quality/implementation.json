@@ -1,0 +1,99 @@
+{
+  "language": "en",
+  "task": "Implement the approved queue-recovery slice while preserving the existing public contract.",
+  "classification": {
+    "lifecycle_gate": "build",
+    "control": "executor",
+    "primary_mode": "builder",
+    "risk_tier": "r2",
+    "selection_evidence": [
+      "The approved work unit must connect state, persistence, worker behavior, and regression evidence end to end.",
+      "The executor may change local source and tests but may not redefine scope or authority."
+    ]
+  },
+  "mental_models": [
+    {
+      "id": "dora-small-batches",
+      "lens": "What is the smallest end-to-end queue change that can be implemented and directly verified without an untested handoff?",
+      "decision": "Implement one independently verifiable lease-to-completion slice before expanding to unrelated queue behavior."
+    },
+    {
+      "id": "parnas-information-hiding",
+      "lens": "Which queue decisions change independently, and which explicit boundary should own each state, persistence, and worker effect?",
+      "decision": "Keep domain transitions independent from persistence and process adapters so the public queue contract remains stable."
+    }
+  ],
+  "input_artifacts": [
+    {
+      "path": ".",
+      "role": "repository and approved plan",
+      "required": true
+    }
+  ],
+  "repository_context": [
+    "The approved file-queue unit prevents duplicates and recovers after restart without changing public JSON."
+  ],
+  "source_of_truth": [
+    "current source and public schemas",
+    "approved work unit and existing tests",
+    "executed concurrency, restart, build, and regression results"
+  ],
+  "scope": [
+    "queue transitions, leases, persistence, worker effects, recovery, regression tests, and local verification"
+  ],
+  "non_scope": [
+    "public JSON changes or new remote queue infrastructure",
+    "unapproved refactoring or production deployment"
+  ],
+  "authority": {
+    "maximum_level": "local_write",
+    "allowed_actions": [
+      "edit approved local source/configuration/tests and run non-destructive checks"
+    ],
+    "prohibited_actions": [
+      "change public contracts, broaden the unit, hide failures, weaken tests, or perform external writes"
+    ],
+    "required_approvals": []
+  },
+  "requirements": [
+    "Only one worker may own a task lease at a time.",
+    "Publish completion only after output validation; interrupted work returns to a consistent retryable state after restart."
+  ],
+  "constraints": [
+    "Preserve the existing public JSON task format.",
+    "Keep domain policy separate from effects and never report an unexecuted check as passed."
+  ],
+  "architecture_boundaries": [],
+  "deliverables": [
+    "queue-recovery implementation, regression tests, preserved contracts, and verification results"
+  ],
+  "acceptance_criteria": [
+    "Concurrent workers cannot obtain the same task lease.",
+    "Validated output precedes completion, forced termination/restart recovers consistently, and public contract tests pass."
+  ],
+  "work_items": [
+    "Reproduce the current state-write and worker ordering on the approved candidate.",
+    "Implement the smallest lease, atomic-persistence, output-validation, and recovery change with concurrency/restart regression tests.",
+    "Run targeted and affected tests, build, lint, and smoke checks; record failures."
+  ],
+  "failure_scenarios": [
+    "Two workers race, or the process stops during publication or before completion.",
+    "The state file is corrupt or the child process times out.",
+    "A regression changes public task format or completion semantics."
+  ],
+  "verification": [
+    "state-transition unit tests",
+    "two-worker, forced-termination, corrupt-state, timeout, output-validation, and restart tests",
+    "cargo test, cargo build, lint, and affected smoke commands"
+  ],
+  "candidate_identity": [
+    "Record revision and run mandatory checks on the same candidate."
+  ],
+  "unknowns": [
+    "Platform-specific file-lock guarantees remain unknown until the target environment is exercised."
+  ],
+  "response_requirements": [
+    "Report result, changes, preserved contracts, failures, commands, exit codes, and unknowns first.",
+    "Separate observed facts from inference and unverified claims."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "checkedOn": "2026-09-05",
+  "method": "Independent previous-target review of the current maintained GPT-4.1 guide and exact model documentation. Newer-model prompting rules are not projected backwards unless the shared product contract requires them.",
+  "sources": [
+    {
+      "id": "OA-41-GUIDE",
+      "title": "OpenAI Model guidance — GPT-4.1",
+      "url": "https://developers.openai.com/api/docs/guides/latest-model?model=gpt-4.1",
+      "checkedOn": "2026-09-05",
+      "publishedOn": null,
+      "locator": "Agentic Workflows; Prompt Organization; Instruction Following",
+      "applicability": "Explicit persistence, tool-grounding and observable workflow guidance for the non-reasoning model."
+    },
+    {
+      "id": "OA-41-MODEL",
+      "title": "OpenAI GPT-4.1 model",
+      "url": "https://developers.openai.com/api/docs/models/gpt-4.1",
+      "checkedOn": "2026-09-05",
+      "publishedOn": null,
+      "applicability": "Exact previous consumer slug and maintained feature contract."
+    }
+  ]
+}

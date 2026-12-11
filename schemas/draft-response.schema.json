@@ -1,0 +1,356 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://prompt-contract.local/schemas/draft-response.schema.json",
+  "title": "promptContract draft response",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "provider",
+        "question",
+        "reason"
+      ],
+      "properties": {
+        "status": {
+          "const": "question"
+        },
+        "provider": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "adapter",
+            "model",
+            "attempts"
+          ],
+          "properties": {
+            "adapter": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "model": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "attempts": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3
+            },
+            "usage": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": false,
+              "required": [
+                "inputTokens",
+                "cachedInputTokens",
+                "outputTokens",
+                "reasoningOutputTokens",
+                "totalTokens"
+              ],
+              "properties": {
+                "inputTokens": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "cachedInputTokens": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "outputTokens": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "reasoningOutputTokens": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "totalTokens": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "modelContextWindow": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                }
+              }
+            }
+          }
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "reason": {
+          "enum": [
+            "target",
+            "success",
+            "authority",
+            "metric",
+            "conflict"
+          ]
+        },
+        "suggestedAnswers": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "provider",
+        "contract",
+        "prompt",
+        "rendering"
+      ],
+      "properties": {
+        "status": {
+          "const": "compiled"
+        },
+        "provider": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "adapter",
+            "model",
+            "attempts"
+          ],
+          "properties": {
+            "adapter": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "model": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "attempts": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3
+            },
+            "usage": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": false,
+              "required": [
+                "inputTokens",
+                "cachedInputTokens",
+                "outputTokens",
+                "reasoningOutputTokens",
+                "totalTokens"
+              ],
+              "properties": {
+                "inputTokens": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "cachedInputTokens": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "outputTokens": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "reasoningOutputTokens": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "totalTokens": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "modelContextWindow": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                }
+              }
+            }
+          }
+        },
+        "contract": {
+          "type": "object"
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rendering": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "target",
+            "model",
+            "resolvedCase",
+            "profileId",
+            "strategy",
+            "researchedAsOf",
+            "sourceIds",
+            "qualification"
+          ],
+          "properties": {
+            "target": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "type"
+                  ],
+                  "properties": {
+                    "type": {
+                      "const": "frontier"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "type"
+                  ],
+                  "properties": {
+                    "type": {
+                      "const": "default"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "type"
+                  ],
+                  "properties": {
+                    "type": {
+                      "const": "previous"
+                    }
+                  }
+                }
+              ]
+            },
+            "resolvedCase": {
+              "type": "string",
+              "enum": [
+                "repository_analysis",
+                "repository_comparison",
+                "research",
+                "product_definition",
+                "architecture",
+                "planning",
+                "implementation",
+                "debugging",
+                "refactoring",
+                "review",
+                "verification",
+                "ui_design",
+                "release",
+                "operations",
+                "retirement",
+                "agent_development",
+                "structured_output"
+              ]
+            },
+            "profileId": {
+              "type": "string",
+              "enum": [
+                "frontier-20260905.1",
+                "default-20260905.1",
+                "previous-20260905.1"
+              ]
+            },
+            "strategy": {
+              "enum": [
+                "frontier_autonomy",
+                "lean_outcome",
+                "explicit_workflow"
+              ]
+            },
+            "researchedAsOf": {
+              "const": "2026-09-05"
+            },
+            "sourceIds": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            },
+            "qualification": {
+              "const": "NOT_LIVE_EVALUATED"
+            },
+            "model": {
+              "type": "string",
+              "enum": [
+                "gpt-6-astra",
+                "gpt-5.6-sol",
+                "gpt-4.1"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "error"
+      ],
+      "properties": {
+        "status": {
+          "const": "error"
+        },
+        "error": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "code",
+            "message",
+            "retryable"
+          ],
+          "properties": {
+            "code": {
+              "type": "string",
+              "minLength": 1
+            },
+            "message": {
+              "type": "string",
+              "minLength": 1
+            },
+            "retryable": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "type": "object"
+}

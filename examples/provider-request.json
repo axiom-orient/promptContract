@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "operation": "draft-development-contract",
+  "requestId": "request-example-0001",
+  "conversation": [
+    {
+      "role": "user",
+      "content": "파일 기반 작업 큐의 중복 실행과 재시작 복구 문제를 고치고 회귀 테스트까지 통과시켜줘."
+    }
+  ],
+  "settings": {
+    "workspace": ".",
+    "responseLanguage": "ko",
+    "permission": "local_write",
+    "mentalModels": "auto"
+  }
+}

@@ -1,0 +1,70 @@
+[
+  {
+    "id": "repository_analysis",
+    "name": "저장소 분석"
+  },
+  {
+    "id": "repository_comparison",
+    "name": "저장소 비교"
+  },
+  {
+    "id": "research",
+    "name": "최신 근거 조사"
+  },
+  {
+    "id": "product_definition",
+    "name": "제품 정의"
+  },
+  {
+    "id": "architecture",
+    "name": "아키텍처 설계"
+  },
+  {
+    "id": "planning",
+    "name": "구현 계획"
+  },
+  {
+    "id": "implementation",
+    "name": "기능 구현"
+  },
+  {
+    "id": "debugging",
+    "name": "오류 수정"
+  },
+  {
+    "id": "refactoring",
+    "name": "리팩터링"
+  },
+  {
+    "id": "review",
+    "name": "비판적 리뷰"
+  },
+  {
+    "id": "verification",
+    "name": "검증"
+  },
+  {
+    "id": "ui_design",
+    "name": "UI 설계·구현"
+  },
+  {
+    "id": "release",
+    "name": "릴리스 준비"
+  },
+  {
+    "id": "operations",
+    "name": "운영·복구"
+  },
+  {
+    "id": "retirement",
+    "name": "폐기·종료"
+  },
+  {
+    "id": "structured_output",
+    "name": "구조화 출력"
+  },
+  {
+    "id": "agent_development",
+    "name": "에이전트 개발"
+  }
+]

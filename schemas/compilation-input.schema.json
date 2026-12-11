@@ -1,0 +1,879 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Compilation input",
+  "oneOf": [
+    {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "acceptance_criteria": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "maxItems": 5,
+          "minItems": 1,
+          "type": "array"
+        },
+        "architecture_boundaries": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "must_not": {
+                "items": {
+                  "minLength": 1,
+                  "pattern": "\\S",
+                  "type": "string"
+                },
+                "maxItems": 5,
+                "type": "array"
+              },
+              "name": {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "responsibility": {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "responsibility",
+              "must_not"
+            ],
+            "type": "object"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "authority": {
+          "additionalProperties": false,
+          "properties": {
+            "allowed_actions": {
+              "items": {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "maxItems": 5,
+              "minItems": 1,
+              "type": "array"
+            },
+            "maximum_level": {
+              "enum": [
+                "read_only",
+                "local_write",
+                "external_side_effect",
+                "destructive_sensitive"
+              ],
+              "type": "string"
+            },
+            "prohibited_actions": {
+              "items": {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "maxItems": 5,
+              "minItems": 1,
+              "type": "array"
+            },
+            "required_approvals": {
+              "items": {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "maxItems": 5,
+              "type": "array"
+            }
+          },
+          "required": [
+            "maximum_level",
+            "allowed_actions",
+            "prohibited_actions",
+            "required_approvals"
+          ],
+          "type": "object"
+        },
+        "candidate_identity": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "classification": {
+          "additionalProperties": false,
+          "properties": {
+            "control": {
+              "enum": [
+                "planner",
+                "executor",
+                "judge"
+              ],
+              "type": "string"
+            },
+            "lifecycle_gate": {
+              "enum": [
+                "orient",
+                "discover",
+                "define",
+                "design",
+                "plan",
+                "build",
+                "verify",
+                "release",
+                "operate",
+                "retire"
+              ],
+              "type": "string"
+            },
+            "primary_mode": {
+              "enum": [
+                "prototyper",
+                "builder",
+                "sweeper",
+                "grower",
+                "maintainer"
+              ],
+              "type": "string"
+            },
+            "risk_tier": {
+              "enum": [
+                "r1",
+                "r2",
+                "r3"
+              ],
+              "type": "string"
+            },
+            "selection_evidence": {
+              "items": {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "maxItems": 5,
+              "minItems": 1,
+              "type": "array"
+            }
+          },
+          "required": [
+            "lifecycle_gate",
+            "control",
+            "primary_mode",
+            "risk_tier",
+            "selection_evidence"
+          ],
+          "type": "object"
+        },
+        "constraints": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "deliverables": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "maxItems": 5,
+          "minItems": 1,
+          "type": "array"
+        },
+        "failure_scenarios": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "maxItems": 5,
+          "minItems": 1,
+          "type": "array"
+        },
+        "input_artifacts": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "role": {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              }
+            },
+            "required": [
+              "path",
+              "role",
+              "required"
+            ],
+            "type": "object"
+          },
+          "maxItems": 8,
+          "type": "array"
+        },
+        "language": {
+          "enum": [
+            "ko",
+            "en"
+          ],
+          "type": "string"
+        },
+        "non_scope": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "repository_context": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "requirements": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "maxItems": 5,
+          "minItems": 1,
+          "type": "array"
+        },
+        "response_requirements": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "maxItems": 5,
+          "minItems": 1,
+          "type": "array"
+        },
+        "scope": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "maxItems": 5,
+          "minItems": 1,
+          "type": "array"
+        },
+        "source_of_truth": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "maxItems": 5,
+          "minItems": 1,
+          "type": "array"
+        },
+        "task": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "unknowns": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "verification": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "maxItems": 5,
+          "minItems": 1,
+          "type": "array"
+        },
+        "work_items": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "maxItems": 5,
+          "minItems": 1,
+          "type": "array"
+        },
+        "mental_models": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "enum": [
+                  "agent-native-contract",
+                  "parnas-information-hiding",
+                  "dora-small-batches",
+                  "deming-pdsa",
+                  "sre-error-budget",
+                  "nist-ssdf",
+                  "wcag-testable-accessibility",
+                  "govuk-evidence-gate",
+                  "fowler-strangler-fig"
+                ]
+              },
+              "lens": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 600,
+                "pattern": "\\S"
+              },
+              "decision": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 600,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "id",
+              "lens",
+              "decision"
+            ]
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "language",
+        "task",
+        "classification",
+        "mental_models",
+        "input_artifacts",
+        "repository_context",
+        "source_of_truth",
+        "scope",
+        "non_scope",
+        "authority",
+        "requirements",
+        "constraints",
+        "architecture_boundaries",
+        "deliverables",
+        "acceptance_criteria",
+        "work_items",
+        "failure_scenarios",
+        "verification",
+        "candidate_identity",
+        "unknowns",
+        "response_requirements"
+      ],
+      "title": "DevelopmentContract",
+      "type": "object"
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contract",
+        "promptOptions"
+      ],
+      "properties": {
+        "contract": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "additionalProperties": false,
+          "properties": {
+            "acceptance_criteria": {
+              "items": {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "maxItems": 5,
+              "minItems": 1,
+              "type": "array"
+            },
+            "architecture_boundaries": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "must_not": {
+                    "items": {
+                      "minLength": 1,
+                      "pattern": "\\S",
+                      "type": "string"
+                    },
+                    "maxItems": 5,
+                    "type": "array"
+                  },
+                  "name": {
+                    "minLength": 1,
+                    "pattern": "\\S",
+                    "type": "string"
+                  },
+                  "responsibility": {
+                    "minLength": 1,
+                    "pattern": "\\S",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "responsibility",
+                  "must_not"
+                ],
+                "type": "object"
+              },
+              "maxItems": 5,
+              "type": "array"
+            },
+            "authority": {
+              "additionalProperties": false,
+              "properties": {
+                "allowed_actions": {
+                  "items": {
+                    "minLength": 1,
+                    "pattern": "\\S",
+                    "type": "string"
+                  },
+                  "maxItems": 5,
+                  "minItems": 1,
+                  "type": "array"
+                },
+                "maximum_level": {
+                  "enum": [
+                    "read_only",
+                    "local_write",
+                    "external_side_effect",
+                    "destructive_sensitive"
+                  ],
+                  "type": "string"
+                },
+                "prohibited_actions": {
+                  "items": {
+                    "minLength": 1,
+                    "pattern": "\\S",
+                    "type": "string"
+                  },
+                  "maxItems": 5,
+                  "minItems": 1,
+                  "type": "array"
+                },
+                "required_approvals": {
+                  "items": {
+                    "minLength": 1,
+                    "pattern": "\\S",
+                    "type": "string"
+                  },
+                  "maxItems": 5,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "maximum_level",
+                "allowed_actions",
+                "prohibited_actions",
+                "required_approvals"
+              ],
+              "type": "object"
+            },
+            "candidate_identity": {
+              "items": {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "maxItems": 5,
+              "type": "array"
+            },
+            "classification": {
+              "additionalProperties": false,
+              "properties": {
+                "control": {
+                  "enum": [
+                    "planner",
+                    "executor",
+                    "judge"
+                  ],
+                  "type": "string"
+                },
+                "lifecycle_gate": {
+                  "enum": [
+                    "orient",
+                    "discover",
+                    "define",
+                    "design",
+                    "plan",
+                    "build",
+                    "verify",
+                    "release",
+                    "operate",
+                    "retire"
+                  ],
+                  "type": "string"
+                },
+                "primary_mode": {
+                  "enum": [
+                    "prototyper",
+                    "builder",
+                    "sweeper",
+                    "grower",
+                    "maintainer"
+                  ],
+                  "type": "string"
+                },
+                "risk_tier": {
+                  "enum": [
+                    "r1",
+                    "r2",
+                    "r3"
+                  ],
+                  "type": "string"
+                },
+                "selection_evidence": {
+                  "items": {
+                    "minLength": 1,
+                    "pattern": "\\S",
+                    "type": "string"
+                  },
+                  "maxItems": 5,
+                  "minItems": 1,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "lifecycle_gate",
+                "control",
+                "primary_mode",
+                "risk_tier",
+                "selection_evidence"
+              ],
+              "type": "object"
+            },
+            "constraints": {
+              "items": {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "maxItems": 5,
+              "type": "array"
+            },
+            "deliverables": {
+              "items": {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "maxItems": 5,
+              "minItems": 1,
+              "type": "array"
+            },
+            "failure_scenarios": {
+              "items": {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "maxItems": 5,
+              "minItems": 1,
+              "type": "array"
+            },
+            "input_artifacts": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "path": {
+                    "minLength": 1,
+                    "pattern": "\\S",
+                    "type": "string"
+                  },
+                  "required": {
+                    "type": "boolean"
+                  },
+                  "role": {
+                    "minLength": 1,
+                    "pattern": "\\S",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "path",
+                  "role",
+                  "required"
+                ],
+                "type": "object"
+              },
+              "maxItems": 8,
+              "type": "array"
+            },
+            "language": {
+              "enum": [
+                "ko",
+                "en"
+              ],
+              "type": "string"
+            },
+            "non_scope": {
+              "items": {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "maxItems": 5,
+              "type": "array"
+            },
+            "repository_context": {
+              "items": {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "maxItems": 5,
+              "type": "array"
+            },
+            "requirements": {
+              "items": {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "maxItems": 5,
+              "minItems": 1,
+              "type": "array"
+            },
+            "response_requirements": {
+              "items": {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "maxItems": 5,
+              "minItems": 1,
+              "type": "array"
+            },
+            "scope": {
+              "items": {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "maxItems": 5,
+              "minItems": 1,
+              "type": "array"
+            },
+            "source_of_truth": {
+              "items": {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "maxItems": 5,
+              "minItems": 1,
+              "type": "array"
+            },
+            "task": {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            "unknowns": {
+              "items": {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "maxItems": 5,
+              "type": "array"
+            },
+            "verification": {
+              "items": {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "maxItems": 5,
+              "minItems": 1,
+              "type": "array"
+            },
+            "work_items": {
+              "items": {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "maxItems": 5,
+              "minItems": 1,
+              "type": "array"
+            },
+            "mental_models": {
+              "type": "array",
+              "maxItems": 5,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "enum": [
+                      "agent-native-contract",
+                      "parnas-information-hiding",
+                      "dora-small-batches",
+                      "deming-pdsa",
+                      "sre-error-budget",
+                      "nist-ssdf",
+                      "wcag-testable-accessibility",
+                      "govuk-evidence-gate",
+                      "fowler-strangler-fig"
+                    ]
+                  },
+                  "lens": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 600,
+                    "pattern": "\\S"
+                  },
+                  "decision": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 600,
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "id",
+                  "lens",
+                  "decision"
+                ]
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "language",
+            "task",
+            "classification",
+            "mental_models",
+            "input_artifacts",
+            "repository_context",
+            "source_of_truth",
+            "scope",
+            "non_scope",
+            "authority",
+            "requirements",
+            "constraints",
+            "architecture_boundaries",
+            "deliverables",
+            "acceptance_criteria",
+            "work_items",
+            "failure_scenarios",
+            "verification",
+            "candidate_identity",
+            "unknowns",
+            "response_requirements"
+          ],
+          "title": "DevelopmentContract",
+          "type": "object"
+        },
+        "promptOptions": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "target": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "type"
+                  ],
+                  "properties": {
+                    "type": {
+                      "const": "frontier"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "type"
+                  ],
+                  "properties": {
+                    "type": {
+                      "const": "default"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "type"
+                  ],
+                  "properties": {
+                    "type": {
+                      "const": "previous"
+                    }
+                  }
+                }
+              ]
+            },
+            "case": {
+              "type": "string",
+              "enum": [
+                "auto",
+                "repository_analysis",
+                "repository_comparison",
+                "research",
+                "product_definition",
+                "architecture",
+                "planning",
+                "implementation",
+                "debugging",
+                "refactoring",
+                "review",
+                "verification",
+                "ui_design",
+                "release",
+                "operations",
+                "retirement",
+                "agent_development",
+                "structured_output"
+              ]
+            }
+          },
+          "description": "Consumer prompt target only; each type maps to one fixed model and never changes provider selection or action authority. Default type is default, case auto."
+        }
+      }
+    }
+  ],
+  "type": "object"
+}

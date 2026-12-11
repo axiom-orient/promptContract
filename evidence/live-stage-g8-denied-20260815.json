@@ -1,0 +1,26 @@
+{
+  "receiptVersion": 1,
+  "observedOn": "2026-08-15",
+  "status": "question",
+  "stage": "G8",
+  "provider": {
+    "adapter": "vergerail-codex-app-server",
+    "model": "gpt-5.6-sol",
+    "attempts": 2,
+    "usage": {
+      "inputTokens": 18516,
+      "cachedInputTokens": 9728,
+      "outputTokens": 2242,
+      "reasoningOutputTokens": 675,
+      "totalTokens": 20758,
+      "modelContextWindow": 258400
+    }
+  },
+  "reason": "conflict",
+  "question": {
+    "text": "AXDevSystem G8을 읽기 전용 배포 준비성 검토로만 다룰까요, 아니면 실제 배포·공개를 위해 external_side_effect 권한과 승인을 부여할까요?",
+    "sha256": "fc7abc92f2055920e2ae994231c02cae56143d0f6034ba44112c5218bd6c47d0"
+  },
+  "promptPresent": false,
+  "authorityPresent": false
+}

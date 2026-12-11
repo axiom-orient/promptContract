@@ -1,0 +1,95 @@
+{
+  "language": "en",
+  "task": "Complete the canonical repository by analyzing reality, repairing confirmed defects, and verifying the resulting candidate.",
+  "classification": {
+    "lifecycle_gate": "verify",
+    "control": "executor",
+    "primary_mode": "maintainer",
+    "risk_tier": "r2",
+    "selection_evidence": [
+      "The task combines repository analysis, bounded repair, and direct verification on one candidate.",
+      "The requested output is a usable completion judgment with explicit evidence and unknowns."
+    ]
+  },
+  "mental_models": [
+    {
+      "id": "govuk-evidence-gate",
+      "lens": "What direct evidence proves the current completion gate, and what must remain unclaimed until that evidence exists?",
+      "decision": "Choose VERIFIED only when the required behavior and checks are shown on the same candidate; otherwise retain a partial or blocked status."
+    },
+    {
+      "id": "parnas-information-hiding",
+      "lens": "Which confirmed defect crosses a responsibility boundary, and where can the smallest repair isolate the change reason?",
+      "decision": "Repair the verified root cause at its owning boundary while preserving adjacent public contracts and unrelated behavior."
+    }
+  ],
+  "input_artifacts": [
+    {
+      "path": ".",
+      "role": "canonical repository source tree",
+      "required": true
+    }
+  ],
+  "repository_context": [
+    "Establish repository identity and public surfaces from source, not documentation claims."
+  ],
+  "source_of_truth": [
+    "source, caller paths, and configuration",
+    "executed checks and runtime observations on the frozen candidate"
+  ],
+  "scope": [
+    "repository identity, core flows, confirmed defect repair, regression coverage, and available verification"
+  ],
+  "non_scope": [
+    "unrelated feature expansion, external publishing, or production changes",
+    "claiming unavailable target-environment evidence"
+  ],
+  "authority": {
+    "maximum_level": "local_write",
+    "allowed_actions": [
+      "read repository files, run bounded verification, and make minimal in-scope source/test changes"
+    ],
+    "prohibited_actions": [
+      "silent fallback, fake success, weakened tests, external writes, or unapproved scope changes"
+    ],
+    "required_approvals": []
+  },
+  "requirements": [
+    "Trace the core flow and verify root cause before changing behavior; separate facts, inference, judgment, and unknowns."
+  ],
+  "constraints": [
+    "Preserve public contracts and unrelated behavior; use NOT_RUN or STATICALLY_REVIEWED when direct verification is unavailable."
+  ],
+  "architecture_boundaries": [],
+  "deliverables": [
+    "repository report, minimal repair, regression guard, verdict, evidence, and unknowns"
+  ],
+  "acceptance_criteria": [
+    "The named repository and core flow are preserved in the task and report.",
+    "Changed behavior has candidate-matched verification or an explicit unverified status; unresolved mandatory failure is never verified."
+  ],
+  "work_items": [
+    "Inspect source, entry points, contracts, tests, configuration, revision, and diff.",
+    "Reproduce the strongest defect and apply the smallest root-cause repair with a regression guard.",
+    "Run available checks on the frozen candidate and reconcile unknowns."
+  ],
+  "failure_scenarios": [
+    "An entry point is unavailable or a failure has multiple plausible causes.",
+    "A required check fails, cannot run, or becomes stale after a candidate change."
+  ],
+  "verification": [
+    "repository identity and caller-path inspection",
+    "failure reproduction and root-cause regression test",
+    "cargo test, build, static, smoke, and same-candidate recheck when supported"
+  ],
+  "candidate_identity": [
+    "Record revision or source hash and invalidate evidence after any candidate change."
+  ],
+  "unknowns": [
+    "Target-only behavior remains unknown without runtime evidence."
+  ],
+  "response_requirements": [
+    "Lead with status and evidence; label facts, inference, judgment, and unknowns.",
+    "Report exact commands, exit codes, and PARTIAL/BLOCKED conditions."
+  ]
+}

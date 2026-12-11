@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 2,
+  "programId": "prompt-contract-stage-program",
+  "evidenceRule": "버전에 민감한 판단은 실행일 공식 문서·변경 기록을 실제 사용 버전과 대조하고 URL·버전·확인일을 남긴다. 확인하지 못한 항목은 [UNVERIFIED]로 표시한다.",
+  "stages": [
+    {
+      "id": "discover",
+      "name": "문제 발견",
+      "useWhen": "누구의 어떤 문제를 풀지 불분명할 때",
+      "objective": "사용자, 실제 손실, 현재 대안과 원하는 결과를 확인한다.",
+      "evidence": "대표 사용자 사례, 현재 방식의 기준선, 성공 지표와 가장 위험한 가정 하나를 제시한다.",
+      "authorityRequirement": "request",
+      "transitions": [
+        {
+          "when": "검증이 필요한 가정이 있다",
+          "stageId": "probe"
+        },
+        {
+          "when": "문제와 인수 결과를 관측할 수 있다",
+          "stageId": "design"
+        },
+        {
+          "when": "추가 투자 근거가 부족하다",
+          "stageId": null
+        }
+      ],
+      "mentalModelHints": [
+        {
+          "id": "govuk-evidence-gate",
+          "behavior": "사용자 관찰과 손실 근거로 다음 투자를 결정한다."
+        },
+        {
+          "id": "deming-pdsa",
+          "behavior": "현재 대안의 기준선과 기각할 가설을 명시한다."
+        }
+      ]
+    },
+    {
+      "id": "diagnose",
+      "name": "원인 진단",
+      "useWhen": "오류나 회귀의 원인이 불명확할 때",
+      "objective": "관찰된 실패를 실제 호출 경로와 원인에 연결한다.",
+      "evidence": "같은 후보의 재현 기록을 재사용한다. 실패 입력, 정상 대조군, 관측과 책임 위치로 원인이 좁혀지면 인계한다. 추가 실행이 필요하면 미확인 항목과 최소 검사를 남긴다. 외부 효과가 중복될 수 있으면 기존 결과를 조회한다.",
+      "authorityRequirement": "request",
+      "transitions": [
+        {
+          "when": "원인과 국소 수정 범위를 확인했다",
+          "stageId": "build"
+        },
+        {
+          "when": "공개 계약이나 상태 책임이 바뀐다",
+          "stageId": "design"
+        },
+        {
+          "when": "원인 판정에 필요한 관측이 없다",
+          "stageId": null
+        }
+      ],
+      "mentalModelHints": [
+        {
+          "id": "deming-pdsa",
+          "behavior": "경쟁 가설을 구분할 관찰을 정하고 같은 조건에서 비교한다."
+        },
+        {
+          "id": "parnas-information-hiding",
+          "behavior": "증상을 처리하는 호출자와 문제를 일으킨 책임 위치를 구분한다."
+        }
+      ]
+    },
+    {
+      "id": "probe",
+      "name": "가설 실험",
+      "useWhen": "위험한 가정 하나를 적은 비용으로 시험할 때",
+      "objective": "승인 범위의 되돌릴 수 있는 실험으로 선택지를 판정한다.",
+      "evidence": "기준선, 비교 조건, 통과·중단 기준과 실제 결과를 제시한다. 에이전트 후보는 더 단순한 방식과 같은 입력으로 비교한다.",
+      "authorityRequirement": "request",
+      "transitions": [
+        {
+          "when": "후보가 미리 정한 기준을 충족했다",
+          "stageId": "design"
+        },
+        {
+          "when": "문제나 대상 사용자의 가정이 틀렸다",
+          "stageId": "discover"
+        },
+        {
+          "when": "실험 한도에 도달했거나 가설을 기각했다",
+          "stageId": null
+        }
+      ],
+      "mentalModelHints": [
+        {
+          "id": "deming-pdsa",
+          "behavior": "예측과 기각 조건을 고정하고 관측 결과로 선택을 바꾼다."
+        },
+        {
+          "id": "dora-small-batches",
+          "behavior": "실패해도 폐기할 수 있는 최소 실험 단위를 고른다."
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "name": "계약·설계",
+      "useWhen": "요구, 상태 책임, 도구나 공개 계약을 결정할 때",
+      "objective": "사용자 결과와 필요한 책임·권한 경계를 구현 가능한 계약으로 정한다.",
+      "evidence": "입출력, 상태 책임자, 권한과 실패·복구 경로, 관측 가능한 인수 기준을 제시한다. 에이전트에는 대표 평가 입력과 결과 판정 기준을 먼저 정한다.",
+      "authorityRequirement": "request",
+      "transitions": [
+        {
+          "when": "인수 기준과 구현 단위가 결정됐다",
+          "stageId": "build"
+        },
+        {
+          "when": "설계를 바꿀 가정을 시험해야 한다",
+          "stageId": "probe"
+        },
+        {
+          "when": "권한이나 제품 계약 승인이 필요하다",
+          "stageId": null
+        }
+      ],
+      "mentalModelHints": [
+        {
+          "id": "parnas-information-hiding",
+          "behavior": "독립적으로 바뀌는 결정을 안정된 계약 뒤에 둔다."
+        },
+        {
+          "id": "agent-native-contract",
+          "behavior": "모델의 제안과 도구 실행 권한을 분리하고 상태 재조회 경로를 정한다."
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "name": "작은 구현",
+      "useWhen": "원하는 결과나 고칠 원인이 확정됐을 때",
+      "objective": "사용자가 관측할 수 있는 가장 작은 완결 변경을 구현한다.",
+      "evidence": "실제 진입점에 연결한 변경과 같은 후보의 정상·실패 검사 결과를 남긴다. 합의한 검사가 끝나면 결과와 미확인 항목을 바로 인계한다.",
+      "authorityRequirement": "request",
+      "transitions": [
+        {
+          "when": "확인할 후보가 있고 독립 인수나 출시 판정이 필요하다",
+          "stageId": "verify"
+        },
+        {
+          "when": "검사 실패 원인이 불명확하다",
+          "stageId": "diagnose"
+        },
+        {
+          "when": "합의한 로컬 결과와 검사를 충족했다",
+          "stageId": null
+        }
+      ],
+      "mentalModelHints": [
+        {
+          "id": "dora-small-batches",
+          "behavior": "하나의 사용자 요청이 결과까지 이어지는 단위를 완성한다."
+        },
+        {
+          "id": "parnas-information-hiding",
+          "behavior": "정책·도메인·I/O의 결정은 각각 책임지는 위치에서 변경한다."
+        }
+      ]
+    },
+    {
+      "id": "verify",
+      "name": "독립 검증",
+      "useWhen": "변경 후보를 판정하거나 출시 준비를 확인할 때",
+      "objective": "수정하지 않은 동일 후보를 사전에 정한 기준으로 검증한다.",
+      "evidence": "후보 ID와 실행 환경을 기록한다. 에이전트는 동일 입력에서 최종 상태·도구 기록·거절·복구와 반복 편차를 확인한다. 출시 판단이면 롤백 증거를 확인한다.",
+      "authorityRequirement": "read_only",
+      "transitions": [
+        {
+          "when": "인수 기준을 통과했고 승인된 배포 계획이 있다",
+          "stageId": "release"
+        },
+        {
+          "when": "재현 가능한 결함을 찾았다",
+          "stageId": "build"
+        },
+        {
+          "when": "인수를 마쳤거나 증거가 부족해 보류한다",
+          "stageId": null
+        }
+      ],
+      "mentalModelHints": [
+        {
+          "id": "deming-pdsa",
+          "behavior": "기준선과 후보를 같은 조건으로 비교하고 실패를 회귀 사례로 남긴다."
+        },
+        {
+          "id": "nist-ssdf",
+          "behavior": "변경한 입력·권한·의존성 경계마다 판정 근거를 확인한다."
+        }
+      ]
+    },
+    {
+      "id": "release",
+      "name": "승인된 배포",
+      "useWhen": "검증된 동일 후보의 외부 반영을 명시 승인했을 때",
+      "objective": "승인 범위의 배포 작업을 수행하고 실제 반영 결과를 재조회한다.",
+      "evidence": "후보·대상·승인 기록, 중단 기준, 배포 ID·영수증과 스모크 결과를 남긴다. 결과 미확정이면 재시도 전에 배포 ID를 조회한다.",
+      "authorityRequirement": "external_side_effect",
+      "transitions": [
+        {
+          "when": "승인된 버전의 반영을 재조회했다",
+          "stageId": "operate"
+        },
+        {
+          "when": "후보나 출시 근거가 달라졌다",
+          "stageId": "verify"
+        },
+        {
+          "when": "승인이나 결과가 미확정이라 보류한다",
+          "stageId": null
+        }
+      ],
+      "mentalModelHints": [
+        {
+          "id": "sre-error-budget",
+          "behavior": "실제 신뢰성 기준과 비교해 진행·중단을 판단한다."
+        },
+        {
+          "id": "nist-ssdf",
+          "behavior": "승인된 후보와 반영 결과의 동일성을 증거로 확인한다."
+        }
+      ]
+    },
+    {
+      "id": "operate",
+      "name": "운영·학습",
+      "useWhen": "운영 지표나 사용자 피드백으로 다음 행동을 결정할 때",
+      "objective": "관측에서 신뢰성, 비용, 사용자 결과를 확인하고 개선 또는 유지 결정을 내린다.",
+      "evidence": "운영 리비전, 대표 사용자 결과와 장애 기록을 연결한다. 에이전트의 실패 기록은 필요한 민감 정보를 제거해 평가 사례로 전환한다.",
+      "authorityRequirement": "request",
+      "transitions": [
+        {
+          "when": "설명해야 할 사고나 회귀가 있다",
+          "stageId": "diagnose"
+        },
+        {
+          "when": "새 사용자 문제를 검증해야 한다",
+          "stageId": "discover"
+        },
+        {
+          "when": "현재 관측으로 유지하거나 종료 결정을 내렸다",
+          "stageId": null
+        }
+      ],
+      "mentalModelHints": [
+        {
+          "id": "sre-error-budget",
+          "behavior": "오류 예산과 실제 추세로 변경 속도와 복구 우선순위를 결정한다."
+        },
+        {
+          "id": "deming-pdsa",
+          "behavior": "관측한 실패를 재현 가능한 평가와 다음 가설에 연결한다."
+        }
+      ]
+    }
+  ]
+}
